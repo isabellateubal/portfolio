@@ -298,7 +298,7 @@ export const cv = {
   experience: [
     { role: 'Marketing & Communications Analyst', org: 'Endeavor', href: '/endeavor', place: 'New York, NY', dates: 'Jun 2026 – Present', points: [
       'Built Endeavor’s TikTok strategy and launch plan (@elsewherebyendeavor) and presented it to CEO Linda Rottenberg and leadership, leading to an ongoing role running the channel.',
-      'Produce social distribution packages for flagship events, including Founder London, and maintain the content calendar across Endeavor’s global network.'] },
+      'Produce social distribution packages for flagship events, including Endeavor Week, Endeavor Gala, and Female Founders in London, and maintain the content calendar across Endeavor’s global network.'] },
     { role: 'Creative Associate & Digital Strategist', org: 'Solomonoff Architecture Studio', href: '/sas', place: 'New York, NY', dates: 'Sep 2026 – Present', points: [
       'Concept and write social content for the studio’s exhibition design of the Telenovela show at Americas Society, ensuring accurate credits for curatorial and institutional partners.',
       'Work directly with the founder on creative and digital strategy, including the Buenos Aires Biennial.'] },
