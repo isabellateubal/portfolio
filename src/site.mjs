@@ -23,14 +23,10 @@ export const site = {
 
 // ── Home page: the four big photos ────────────────────────────
 export const homeFeatures = [
-  { img: 'la-hero.jpg', title: 'LA', subtitle: 'Film Photography', href: '/film',
-    ratio: '1300 / 804', crop: { w: 152.59, h: 163.65, l: -9.84, t: -9.01 } },
-  { img: 'david-zwirner.jpg', title: 'DAVID ZWIRNER', subtitle: 'Social Media Curation', href: '/dz',
-    ratio: '1293 / 769', crop: { w: 113.64, h: 107.41, l: -7.16, t: -6.37 } },
-  { img: 'la-vie-est-un-film.jpg', title: 'LA VIE EST UN FILM', subtitle: 'Filmmaking', href: '/la-vie-est-un-film',
-    ratio: '1301 / 732' },
-  { img: 'greek-islands.jpg', title: 'GREEK ISLANDS', subtitle: 'Photography', href: '/greece',
-    ratio: '1311 / 757', crop: { w: 99.95, h: 259.72, l: 0.02, t: -105.83 } },
+  { img: 'endeavor.jpg', title: 'ENDEAVOR', subtitle: 'Marketing & Communications', href: '/endeavor', ratio: '16 / 9' },
+  { img: 'david-zwirner.jpg', title: 'DAVID ZWIRNER', subtitle: 'Social Media & Content', href: '/dz', ratio: '16 / 9' },
+  { img: 'gabriela-hearst.jpg', title: 'GABRIELA HEARST', subtitle: 'Backstage Content Creation', href: '/gh', ratio: '16 / 9' },
+  { img: 'islaa.jpg', title: 'ISLAA', subtitle: 'Social Media Curation', href: '/islaa', ratio: '16 / 9' },
 ];
 
 // ── Projects page ─────────────────────────────────────────────
@@ -45,27 +41,6 @@ export const projectSections = [
     { label: 'ENDEAVOR', img: 'endeavor.jpg', href: '/endeavor',
       crop: { w: 143.84, h: 104.11, l: -20.18, t: -1.42 } },
     { label: 'SOLOMONOFF ARCHITECTURE STUDIO', img: 'solomonoff.jpg', href: '/sas' },
-    { label: 'PERSONAL CURATION', img: 'personal-curation.jpg', href: '/personal-curation' },
-  ]},
-  { heading: 'Photography', tiles: [
-    { label: 'GREEK ISLANDS', date: 'May 2025', img: 'greek-islands.jpg', href: '/greece',
-      crop: { w: 99.95, h: 259.72, l: 0.02, t: -105.83 } },
-    { label: 'STORM KING', date: 'October 2025', img: 'storm-king.jpg', href: '/storm-king',
-      crop: { w: 100.11, h: 115.33, l: -0.06, t: -7.66 } },
-    { label: 'ISTANBUL', date: 'May 2025', img: 'istanbul.jpg', href: '/istanbul' },
-    { label: 'PEOPLE', img: 'people.jpg', href: '/people',
-      crop: { w: 100, h: 259.09, l: 0, t: -22.73 } },
-    { label: 'FILM PHOTOGRAPHY', img: 'film-photography.jpg', href: '/film' },
-  ]},
-  { heading: 'Filmmaking', tiles: [
-    { label: 'LA VIE EST UN FILM', date: '2021', img: 'la-vie-est-un-film.jpg', href: '/la-vie-est-un-film',
-      crop: { w: 103.44, h: 100.02, l: 0, t: -0.01 } },
-    { label: 'JANE', date: '2019', img: 'jane.jpg', href: '/jane' },
-    { label: 'SHORTS', img: 'la.jpg', href: '/shorts',
-      crop: { w: 104.53, h: 100, l: -3.59, t: 0 } },
-    { label: 'WHATSAPP COMMERCIAL', date: '2022', img: 'whatsapp.jpg', href: '/whatsapp' },
-    { label: 'INTERTWINED DISNEY+', date: '2022', img: 'intertwined.jpg', href: '/enla',
-      crop: { w: 109.9, h: 100, l: -7.6, t: 0 } },
   ]},
   { heading: 'Writing', tiles: [
     { label: 'Before the Feed: The Return of Carolyn Bessette-Kennedy', date: '2026',
@@ -84,6 +59,27 @@ export const projectSections = [
       img: 'writing-bottoms.jpg', href: 'https://www.tuftsdaily.com/article/2023/09/emma-seligmans-bottoms-charms-its-way-to-the-very-bottom' },
     { label: '‘Barbenheimer’: Is pink the new black or black the new pink?', date: '2023',
       img: 'writing-barbenheimer.jpg', href: 'https://www.tuftsdaily.com/article/2023/09/is-pink-the-new-black-or-is-black-the-new-pinkdissecting-the-barbenheimer-phenomenon' },
+  ]},
+  { heading: 'Filmmaking', tiles: [
+    { label: 'LA VIE EST UN FILM', date: '2021', img: 'la-vie-est-un-film.jpg', href: '/la-vie-est-un-film',
+      crop: { w: 103.44, h: 100.02, l: 0, t: -0.01 } },
+    { label: 'JANE', date: '2019', img: 'jane.jpg', href: '/jane' },
+    { label: 'WHATSAPP COMMERCIAL', date: '2022', img: 'whatsapp.jpg', href: '/whatsapp' },
+    { label: 'INTERTWINED DISNEY+', date: '2022', img: 'intertwined.jpg', href: '/enla',
+      crop: { w: 109.9, h: 100, l: -7.6, t: 0 } },
+  ]},
+  { heading: 'Personal', tiles: [
+    { label: 'PERSONAL CURATION', img: 'personal-curation.jpg', href: '/personal-curation' },
+    { label: 'SHORTS', img: 'la.jpg', href: '/shorts',
+      crop: { w: 104.53, h: 100, l: -3.59, t: 0 } },
+    { label: 'GREEK ISLANDS', date: 'May 2025', img: 'greek-islands.jpg', href: '/greece',
+      crop: { w: 99.95, h: 259.72, l: 0.02, t: -105.83 } },
+    { label: 'STORM KING', date: 'October 2025', img: 'storm-king.jpg', href: '/storm-king',
+      crop: { w: 100.11, h: 115.33, l: -0.06, t: -7.66 } },
+    { label: 'ISTANBUL', date: 'May 2025', img: 'istanbul.jpg', href: '/istanbul' },
+    { label: 'PEOPLE', img: 'people.jpg', href: '/people',
+      crop: { w: 100, h: 259.09, l: 0, t: -22.73 } },
+    { label: 'FILM PHOTOGRAPHY', img: 'film-photography.jpg', href: '/film' },
   ]},
 ];
 
@@ -136,7 +132,8 @@ export const projectPages = [
   { slug: 'zine-2', type: 'zine', title: 'Helios FW25',
     images: ['zine-2-spread-1.jpg', 'zine-2-spread-2.jpg'],
     button: { text: 'Read entire Zine', href: 'https://portal.printingcenterusa.com/flipbook_share.php?code=973063&title=HELIOS%20FW25&desc=Everything%20Under%20the%20Eye' } },
-  { slug: 'dz', type: 'gallery', title: 'David Zwirner', columns: 4, ratio: '284 / 378',
+  { slug: 'dz', type: 'gallery', title: 'David Zwirner',
+    caption: 'Social Media & Content. Wrote copy and planned content around exhibitions and artist programming for the gallery’s digital platforms, including the summer’s highest-performing post, with engagement 28% above average.', columns: 4, ratio: '284 / 378',
     groups: [
       { heading: 'Curation', images: Array.from({ length: 15 }, (_, i) => `dz-${String(i + 1).padStart(2, '0')}.jpg`),
         links: [
@@ -172,7 +169,8 @@ export const projectPages = [
   { slug: 'islaa', type: 'gallery', title: 'ISLAA', columns: 4, ratio: '4 / 5', zoom: true,
     subtitle: 'Spring Week at The Institute for Studies on Latin American Art',
     groups: [ { heading: 'ISLAA', images: Array.from({ length: 16 }, (_, i) => `islaa-${String(i + 1).padStart(2, '0')}.jpg`) } ] },
-  { slug: 'sas', type: 'gallery', title: 'Solomonoff Architecture Studio', columns: 4, ratio: '310 / 413',
+  { slug: 'sas', type: 'gallery', title: 'Solomonoff Architecture Studio',
+    caption: 'Creative Associate & Digital Strategist. Concept and write social content for the studio’s exhibition design of Telenovela at Americas Society, and work with the founder on creative and digital strategy, including the Buenos Aires Biennial.', columns: 4, ratio: '310 / 413',
     groups: [ { heading: 'Curation', images: ['sas-1.jpg', 'sas-2.jpg', 'sas-3.jpg', 'sas-4.jpg'],
         links: [
         'https://www.instagram.com/p/DfFH1tolWbD/',
@@ -206,7 +204,8 @@ export const textPages = [];
 export const endeavor = {
   slug: 'endeavor', title: 'Endeavor',
   heading: 'Endeavor is the leading network of entrepreneurs scaling exceptional businesses around the world.',   // shown at the top of the page
-  subheading: 'TikTok Lead, Social Media Content Creation & Curation, Copywriting',
+  subheading: 'Marketing & Communications Analyst · TikTok Lead, Social Media Content Creation & Curation, Copywriting',
+  caption: 'Built Endeavor’s TikTok, @elsewherebyendeavor, from strategy and launch plan to first post, and now run the channel. Produce social distribution packages for flagship events such as Founder London.',
   role: 'Social strategy, content, and copy across TikTok, Instagram, LinkedIn, and WhatsApp',
   // half: true → two neighbouring sections share one row
   sections: [

@@ -217,7 +217,7 @@ ${pill(p.button)}
 </article>`;
   } else if (p.type === 'gallery') {
     body = `<article class="gallery" style="--cols:${p.columns}">
-<h1 class="visually-hidden">${esc(p.title)}</h1>
+${p.caption ? `<header class="proj-head"><h1>${esc(p.title)}</h1><p class="proj-caption">${esc(p.caption)}</p></header>` : `<h1 class="visually-hidden">${esc(p.title)}</h1>`}
 ${p.groups.map((g, gi) => `<section><h2>${esc(g.heading)}</h2>${gi === 0 && p.subtitle ? `<p class="gallery-sub">${esc(p.subtitle)}</p>` : ''}<div class="grid">${g.images.map((img, i) => { const ph = photo(img, { ratio: p.ratio, alt: '' }); const href = g.links && g.links[i]; if (p.zoom) return `<button class="zoom" type="button" data-full="/images/${img}" aria-label="View full size">${ph}</button>`; return href ? `<a class="tile" ${linkAttrs(href)}>${ph}</a>` : ph; }).join('')}</div></section>`).join('\n')}
 </article>${p.zoom ? `
 <div class="lightbox" hidden role="dialog" aria-modal="true" aria-label="Photo viewer">
@@ -305,7 +305,7 @@ function endeavorPage(e) {
   };
   return layout({ title: e.title, body: `
 <article class="shorts endv-flat">
-<h1>${esc(e.heading || e.title)}</h1>${e.subheading ? `<p class="gallery-sub endv-sub">${esc(e.subheading)}</p>` : ''}
+<h1>${esc(e.heading || e.title)}</h1>${e.subheading ? `<p class="gallery-sub endv-sub">${esc(e.subheading)}</p>` : ''}${e.caption ? `<p class="proj-caption endv-caption">${esc(e.caption)}</p>` : ''}
 <div class="shorts-grid">
 ${items.map(cell).join('\n')}
 </div>

@@ -30,3 +30,11 @@ node build.mjs && python3 -m http.server 8080 -d dist
 ```
 
 Then open http://localhost:8080
+
+## Updating the CV PDF
+
+The downloadable CV is generated from the CV content in `src/site.mjs`, so it always matches the CV page:
+
+```bash
+node make-cv-pdf.mjs && node build.mjs
+```
