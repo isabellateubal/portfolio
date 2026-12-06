@@ -23,8 +23,8 @@ export const site = {
 
 // ── Home page: the four big photos ────────────────────────────
 export const homeFeatures = [
-  { img: 'endeavor.jpg', title: 'ENDEAVOR', subtitle: 'Marketing & Communications', href: '/endeavor', ratio: '16 / 9' },
   { img: 'david-zwirner.jpg', title: 'DAVID ZWIRNER', subtitle: 'Social Media & Content', href: '/dz', ratio: '16 / 9' },
+  { img: 'endeavor.jpg', title: 'ENDEAVOR', subtitle: 'Marketing & Communications', href: '/endeavor', ratio: '16 / 9' },
   { img: 'gabriela-hearst.jpg', title: 'GABRIELA HEARST', subtitle: 'Backstage Content Creation', href: '/gh', ratio: '16 / 9' },
   { img: 'islaa.jpg', title: 'ISLAA', subtitle: 'Social Media Curation', href: '/islaa', ratio: '16 / 9' },
 ];
