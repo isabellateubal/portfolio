@@ -232,15 +232,11 @@ export const endeavor = {
       text: 'Distribution packages for the London event, adapted for each channel and speaker.',
       shape: 'portrait', columns: 4,
       items: [
-        { img: 'endeavor-london-1.jpg', pos: '22% center', href: 'https://www.linkedin.com/posts/endeavorglobal_foundherskeepers-networkoftrust-femalefounders-activity-7519140172626853889-e32x' },
-        { img: 'endeavor-london-2.jpg', href: 'https://www.instagram.com/p/Dez6I1knGFs/' },
       ] },
     { title: 'Founder Storytelling and Copywriting', half: true,
       text: 'Social copy for all platforms, and short summaries for the Elsewhere WhatsApp channel.',
       shape: 'portrait', columns: 4,
       items: [
-        { img: 'endeavor-copy-1.jpg', pos: 'center top', href: 'https://whatsapp.com/channel/0029Vb7FARMHLHQgYvOXme32' },
-        { img: 'endeavor-copy-2.jpg', pos: 'left top', href: 'https://www.linkedin.com/posts/endeavorglobal_linda-rottenberg-on-changing-the-map-of-innovation-activity-7526285136032845824-VYjF' },
       ] },
   ],
 };
