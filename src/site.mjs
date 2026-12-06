@@ -326,6 +326,10 @@ export const cv = {
   educationLines: [
     ['New York University', 'Tisch School of the Arts', 'BA Cinema Studies', 'Minors in Business of Entertainment, Media & Technology and French', 'Honors Scholar, GPA 3.9'],
   ],
+  // shown only in the downloadable PDF, not on the website
+  pdfOnlyEducation: [
+    ['Tufts University', 'Film & Media Studies and Economics', 'Staff Writer, The Tufts Daily', '2022 – 2024'],
+  ],
   education: [
     { school: 'BA, Cinema Studies, NYU Tisch School of the Arts', dates: 'Class of 2026',
       note: 'GPA 3.9 · Honors Scholar · Minors: Business of Entertainment, Media & Technology; French · Writer, NYU Luxury & Retail Association' },
