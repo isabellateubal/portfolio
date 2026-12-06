@@ -205,7 +205,7 @@ export const endeavor = {
   slug: 'endeavor', title: 'Endeavor',
   heading: 'Endeavor is the leading network of entrepreneurs scaling exceptional businesses around the world.',   // shown at the top of the page
   subheading: 'Marketing & Communications Analyst · TikTok Lead, Social Media Content Creation & Curation, Copywriting',
-  caption: 'Built Endeavor’s TikTok, @elsewherebyendeavor, from strategy and launch plan to first post, and now run the channel. Produce social distribution packages for flagship events such as Founder London.',
+  caption: 'Built Endeavor’s TikTok, @elsewherebyendeavor, from strategy and launch plan to first post, and now run the channel. Produce social distribution packages for flagship events such as Endeavor Week, Endeavor Gala, and Female Founders in London.',
   role: 'Social strategy, content, and copy across TikTok, Instagram, LinkedIn, and WhatsApp',
   // half: true → two neighbouring sections share one row
   sections: [
