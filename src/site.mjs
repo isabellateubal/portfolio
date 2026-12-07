@@ -89,7 +89,7 @@ export const decks = {
     { label: 'DRIFTING APART', img: 'deck-drifting-apart-01.jpg', href: '/drifting-apart' },
     { label: 'GOOD ONE', img: 'deck-good-one-01.jpg', href: '/good-one' },
   ],
-  text: 'More decks available on request.',
+  text: 'Please request access to view all decks.',
   href: 'https://drive.google.com/drive/folders/1xdoI0bmzMcAwxTDl6XqbPLp8wbFtYS6Q?usp=sharing',
 };
 

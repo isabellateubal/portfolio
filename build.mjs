@@ -109,7 +109,7 @@ ${cats.map((c) => `<a href="#${slug(c)}" data-filter="${slug(c)}">${esc(c)}</a>`
 ${index}
 <div class="proj-list">
 ${sections}
-<section class="tile-section decks" id="decks"><h2>Decks</h2><div class="tiles">${decks.tiles.map((t) => `<a class="tile" href="${t.href}">${photo(t.img, { ratio: '16 / 9', alt: t.label })}<p class="tile-label"><span>${esc(t.label)}</span></p></a>`).join('')}</div><p class="decks-more">${esc(decks.text).replace('request', `<a class="inline-link" ${linkAttrs(decks.href)}>request</a>`)}</p></section>
+<section class="tile-section decks" id="decks"><h2>Decks</h2><div class="tiles">${decks.tiles.map((t) => `<a class="tile" href="${t.href}">${photo(t.img, { ratio: '16 / 9', alt: t.label })}<p class="tile-label"><span>${esc(t.label)}</span></p></a>`).join('')}</div><p class="decks-more">${esc(decks.text).replace('access', `<a class="inline-link" ${linkAttrs(decks.href)}>access</a>`)}</p></section>
 </div>
 </div>
 <script>
