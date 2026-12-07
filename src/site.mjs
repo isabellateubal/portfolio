@@ -172,7 +172,7 @@ export const projectPages = [
   { slug: 'drifting-apart', type: 'gallery', title: 'Drifting Apart', columns: 1, ratio: '16 / 9', zoom: true, deck: true,
     caption: 'Producer. Pitch deck for a hypothetical feature film: a $2.2M Argentina–Uruguay co-production, with financing and grant strategy, festival schedule, distribution path and marketing.',
     button: { text: 'Download PDF', href: '/decks/drifting-apart.pdf', down: true },
-    groups: [ { heading: '', images: Array.from({ length: 29 }, (_, i) => `deck-drifting-apart-${String(i + 1).padStart(2, '0')}.jpg`) } ] },
+    groups: [ { heading: '', images: Array.from({ length: 28 }, (_, i) => `deck-drifting-apart-${String(i + 1).padStart(2, '0')}.jpg`) } ] },
   { slug: 'good-one', type: 'gallery', title: 'Good One', columns: 1, ratio: '16 / 9', zoom: true, deck: true,
     caption: 'Case study for class, written after speaking with producer Diana Irvine: how India Donaldson’s debut feature was developed, financed, premiered at Sundance 2024 and sold.',
     button: { text: 'Download PDF', href: '/decks/good-one.pdf', down: true },
