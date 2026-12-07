@@ -221,10 +221,10 @@ export const endeavor = {
     { title: 'Endeavor Week', label: 'Endeavor Week',   // label: shown as a small heading above the row
       shape: 'portrait', columns: 4,
       items: [
-        { video: 'endeavor-week-1.mp4', img: 'endeavor-week-1.jpg' },
+        { video: 'endeavor-week-1.mp4', img: 'endeavor-week-1.jpg', href: 'https://www.instagram.com/p/DgfuYQ4pNxt/' },
         { video: 'endeavor-week-2.mp4', img: 'endeavor-week-2.jpg' },
         { video: 'endeavor-week-3.mp4', img: 'endeavor-week-3.jpg' },
-        { video: 'endeavor-week-4.mp4', img: 'endeavor-week-4.jpg' },
+        { video: 'endeavor-week-4.mp4', img: 'endeavor-week-4.jpg', href: 'https://www.instagram.com/p/Dgdiriwhwd0/' },
       ] },
     { title: 'Community and Milestones', label: 'Instagram', handleUrl: 'https://www.instagram.com/endeavor_global/',
       text: 'Content for @endeavor_global, from founder gatherings to Cashea ringing the bell at Nasdaq.',
