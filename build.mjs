@@ -109,7 +109,7 @@ ${cats.map((c) => `<a href="#${slug(c)}" data-filter="${slug(c)}">${esc(c)}</a>`
 ${index}
 <div class="proj-list">
 ${sections}
-<section class="tile-section decks" id="decks"><h2>Decks</h2><p>${esc(decks.text).replace('access', `<a class="inline-link" ${linkAttrs(decks.href)}>access</a>`)}</p></section>
+<section class="tile-section decks" id="decks"><h2>Decks</h2><div class="tiles">${decks.tiles.map((t) => `<a class="tile" href="${t.href}">${photo(t.img, { ratio: '16 / 9', alt: t.label })}<p class="tile-label"><span>${esc(t.label)}</span></p></a>`).join('')}</div><p class="decks-more">${esc(decks.text).replace('request', `<a class="inline-link" ${linkAttrs(decks.href)}>request</a>`)}</p></section>
 </div>
 </div>
 <script>
@@ -216,9 +216,10 @@ ${p.images.map((img, i) => photo(img, { ratio: '1092 / 743', alt: `${p.title} sp
 ${pill(p.button)}
 </article>`;
   } else if (p.type === 'gallery') {
-    body = `<article class="gallery" style="--cols:${p.columns}">
+    body = `<article class="gallery${p.deck ? ' deck' : ''}" style="--cols:${p.columns}">
 ${p.caption ? `<header class="proj-head"><h1>${esc(p.title)}</h1><p class="proj-caption">${esc(p.caption)}</p></header>` : `<h1 class="visually-hidden">${esc(p.title)}</h1>`}
-${p.groups.map((g, gi) => `<section><h2>${esc(g.heading)}</h2>${gi === 0 && p.subtitle ? `<p class="gallery-sub">${esc(p.subtitle)}</p>` : ''}<div class="grid">${g.images.map((img, i) => { const ph = photo(img, { ratio: p.ratio, alt: '' }); const href = g.links && g.links[i]; if (p.zoom) return `<button class="zoom" type="button" data-full="/images/${img}" aria-label="View full size">${ph}</button>`; return href ? `<a class="tile" ${linkAttrs(href)}>${ph}</a>` : ph; }).join('')}</div></section>`).join('\n')}
+${p.groups.map((g, gi) => `<section>${g.heading ? `<h2>${esc(g.heading)}</h2>` : ''}${gi === 0 && p.subtitle ? `<p class="gallery-sub">${esc(p.subtitle)}</p>` : ''}<div class="grid">${g.images.map((img, i) => { const ph = photo(img, { ratio: p.ratio, alt: '' }); const href = g.links && g.links[i]; if (p.zoom) return `<button class="zoom" type="button" data-full="/images/${img}" aria-label="View full size">${ph}</button>`; return href ? `<a class="tile" ${linkAttrs(href)}>${ph}</a>` : ph; }).join('')}</div></section>`).join('\n')}
+${p.button ? pill(p.button) : ''}
 </article>${p.zoom ? `
 <div class="lightbox" hidden role="dialog" aria-modal="true" aria-label="Photo viewer">
   <button class="lb-close" type="button" aria-label="Close">×</button>

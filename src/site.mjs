@@ -84,8 +84,12 @@ export const projectSections = [
 ];
 
 export const decks = {
-  text: 'Please request access to view my decks.',
-  button: 'Access',
+  // public decks shown as tiles; each opens its own page (see projectPages)
+  tiles: [
+    { label: 'DRIFTING APART', img: 'deck-drifting-apart-01.jpg', href: '/drifting-apart' },
+    { label: 'GOOD ONE', img: 'deck-good-one-01.jpg', href: '/good-one' },
+  ],
+  text: 'More decks available on request.',
   href: 'https://drive.google.com/drive/folders/1xdoI0bmzMcAwxTDl6XqbPLp8wbFtYS6Q?usp=sharing',
 };
 
@@ -165,6 +169,14 @@ export const projectPages = [
         'https://www.instagram.com/p/C9NaWuhiZOx/',
         'https://www.instagram.com/p/C_TOe2Fo52L/'] },
     ] },
+  { slug: 'drifting-apart', type: 'gallery', title: 'Drifting Apart', columns: 1, ratio: '16 / 9', zoom: true, deck: true,
+    caption: 'Producer. Pitch deck for a hypothetical feature film: a $2.2M Argentina–Uruguay co-production, with financing and grant strategy, festival schedule, distribution path and marketing.',
+    button: { text: 'Download PDF', href: '/decks/drifting-apart.pdf', down: true },
+    groups: [ { heading: '', images: Array.from({ length: 29 }, (_, i) => `deck-drifting-apart-${String(i + 1).padStart(2, '0')}.jpg`) } ] },
+  { slug: 'good-one', type: 'gallery', title: 'Good One', columns: 1, ratio: '16 / 9', zoom: true, deck: true,
+    caption: 'Case study for class, written after speaking with producer Diana Irvine: how India Donaldson’s debut feature was developed, financed, premiered at Sundance 2024 and sold.',
+    button: { text: 'Download PDF', href: '/decks/good-one.pdf', down: true },
+    groups: [ { heading: '', images: Array.from({ length: 20 }, (_, i) => `deck-good-one-${String(i + 1).padStart(2, '0')}.jpg`) } ] },
   // zoom: true → click a photo to see it full size
   { slug: 'islaa', type: 'gallery', title: 'ISLAA', columns: 4, ratio: '4 / 5', zoom: true,
     subtitle: 'Spring Week at The Institute for Studies on Latin American Art',

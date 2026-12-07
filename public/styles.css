@@ -502,3 +502,12 @@ button.zoom:focus-visible { outline: 2px solid #000; outline-offset: 2px; }
 .endv-row-label + .shorts-grid { margin-top: 0 !important; }
 .endv-flat .shorts-grid + .endv-row-label + .shorts-grid ~ .shorts-grid { margin-top: 6px; }
 .endv-flat .endv-row-label:first-of-type { margin-top: 0; }
+
+/* Decks */
+.decks .tiles { margin-bottom: 14px; }
+.decks-more { font-size: 13px; }
+.deck .grid { max-width: 960px; gap: 10px; }
+.deck .pill-row { justify-content: flex-start; margin-top: 32px; }
+.decks a.tile { text-decoration: none; }
+.deck .grid { grid-template-columns: 1fr !important; }
+.pill.pill-down::after { content: none; }
