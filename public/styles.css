@@ -501,4 +501,4 @@ button.zoom:focus-visible { outline: 2px solid #000; outline-offset: 2px; }
 .endv-row-label { font-size: 16px; margin: 40px 0 12px; }
 .endv-row-label + .shorts-grid { margin-top: 0 !important; }
 .endv-flat .shorts-grid + .endv-row-label + .shorts-grid ~ .shorts-grid { margin-top: 6px; }
-.endv-row-label + .shorts-grid + .shorts-grid { margin-top: 40px !important; }
+.endv-flat .endv-row-label:first-of-type { margin-top: 0; }

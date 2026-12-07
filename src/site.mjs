@@ -208,7 +208,7 @@ export const endeavor = {
   role: 'Social strategy, content, and copy across TikTok, Instagram, LinkedIn, and WhatsApp',
   // half: true → two neighbouring sections share one row
   sections: [
-    { title: 'Launching @elsewherebyendeavor', handleUrl: 'https://www.tiktok.com/@elsewherebyendeavor',
+    { title: 'Launching @elsewherebyendeavor', label: 'TikTok', handleUrl: 'https://www.tiktok.com/@elsewherebyendeavor',
       text: 'TikTok strategy and launch plan, from first idea to first post.',
       shape: 'portrait', columns: 4,
       // { video: 'file.mp4' or img: 'file.jpg', href: 'https://www.tiktok.com/...' }
@@ -226,7 +226,7 @@ export const endeavor = {
         { video: 'endeavor-week-3.mp4', img: 'endeavor-week-3.jpg' },
         { video: 'endeavor-week-4.mp4', img: 'endeavor-week-4.jpg' },
       ] },
-    { title: 'Community and Milestones', handleUrl: 'https://www.instagram.com/endeavor_global/',
+    { title: 'Community and Milestones', label: 'Instagram', handleUrl: 'https://www.instagram.com/endeavor_global/',
       text: 'Content for @endeavor_global, from founder gatherings to Cashea ringing the bell at Nasdaq.',
       shape: 'portrait', columns: 4,
       items: [
