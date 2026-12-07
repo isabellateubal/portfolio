@@ -33,7 +33,7 @@ export const homeFeatures = [
 // Each tile: label, date (optional), image, link (a page like '/dz',
 // an outside URL, or null for no link).
 export const projectSections = [
-  { heading: 'Social Media Curation', tiles: [
+  { heading: 'Social Media', tiles: [
     { label: 'ENDEAVOR', img: 'endeavor.jpg', href: '/endeavor',
       crop: { w: 143.84, h: 104.11, l: -20.18, t: -1.42 } },
     { label: 'DAVID ZWIRNER', date: 'Summer 2024', img: 'david-zwirner.jpg', href: '/dz',
