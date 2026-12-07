@@ -306,9 +306,9 @@ function endeavorPage(e) {
   return layout({ title: e.title, body: `
 <article class="shorts endv-flat">
 <h1>${esc(e.heading || e.title)}</h1>${e.subheading ? `<p class="gallery-sub endv-sub">${esc(e.subheading)}</p>` : ''}${e.caption ? `<p class="proj-caption endv-caption">${esc(e.caption)}</p>` : ''}
-<div class="shorts-grid">
-${items.map(cell).join('\n')}
-</div>
+${e.sections.filter((sec) => sec.items.some(Boolean)).map((sec) => `${sec.label ? `<h2 class="endv-row-label">${esc(sec.label)}</h2>` : ''}<div class="shorts-grid">
+${sec.items.filter(Boolean).map(cell).join('\n')}
+</div>`).join('\n')}
 </article>
 <script>
 (function () {
