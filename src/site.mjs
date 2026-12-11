@@ -8,8 +8,8 @@
 export const site = {
   name: 'Isabella Teubal',
   url: 'https://isabellateubal.com',
-  previewText: 'Isabella Teubal. Visual Storyteller, Content Creator and Digital Strategist.',   // text shown when the link is shared
-  intro: 'Isabella Teubal. Visual Storyteller, Content Creator and Digital Strategist.',
+  previewText: 'Isabella Teubal. Visual Storyteller, Content Creator and Digital Strategist based in New York.',   // text shown when the link is shared
+  intro: 'Isabella Teubal. Visual Storyteller, Content Creator and Digital Strategist based in New York.',
   email: 'isateubal@gmail.com',
   instagram: 'https://www.instagram.com/isateubal/',
   linkedin: 'https://www.linkedin.com/in/isabella-teubal-3121a6222/',
