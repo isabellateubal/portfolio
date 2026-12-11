@@ -34,8 +34,7 @@ export const homeFeatures = [
 // an outside URL, or null for no link).
 export const projectSections = [
   { heading: 'Social Media', tiles: [
-    { label: 'ENDEAVOR', img: 'endeavor.jpg', href: '/endeavor',
-      crop: { w: 143.84, h: 104.11, l: -20.18, t: -1.42 } },
+    { label: 'ENDEAVOR', img: 'endeavor.jpg', href: '/endeavor' },
     { label: 'DAVID ZWIRNER', date: 'Summer 2024', img: 'david-zwirner.jpg', href: '/dz',
       crop: { w: 113.34, h: 110.84, l: -7.14, t: -8.4 } },
     { label: 'SOLOMONOFF ARCHITECTURE STUDIO', img: 'solomonoff.jpg', href: '/sas' },
