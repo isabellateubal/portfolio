@@ -372,7 +372,7 @@ function aboutPage() {
 <article class="text-page bio">
 <h1>Bio/Contact</h1>
 ${bio.paragraphs.map((t) => `<p>${esc(t)}</p>`).join('\n')}
-<p><a href="mailto:${site.email}">${site.email}</a></p>
+<p>Contact: <a href="mailto:${site.email}">${site.email}</a></p>
 </article>` });
 }
 
