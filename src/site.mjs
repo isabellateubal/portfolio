@@ -192,9 +192,11 @@ export const projectPages = [
 
 export const bio = {
   paragraphs: [
-    'Isabella Teubal is a visual storyteller and content creator working at the intersection of culture, media, and brand strategy. Through her experience at David Zwirner, Endeavor, and Leitzes & Co in New York, she has contributed to multi-channel marketing initiatives, developed digital content, supported high-profile brand partnerships, and strengthened audience engagement through strategic communications.',
-    'Isabella graduated from NYU Tisch School of the Arts as an Honors Scholar with a Bachelor’s degree in Cinema Studies and minors in Business of Entertainment, Media & Technology and French.',
-    'With hands-on experience across independent and studio productions, she brings a perspective that combines creative direction, narrative development, and an understanding of how content connects with audiences. She is particularly interested in the journey of a story beyond the screen: how films are positioned, marketed, distributed, and brought to audiences across platforms and markets.',
+    'Isabella Teubal is a creative and digital strategist working at the intersection of visual storytelling, culture and business. She graduated with honors from New York University’s Tisch School of the Arts, where she studied Cinema Studies alongside Business of Entertainment, Media and Technology.',
+    'Her professional journey began in Uruguay in 2022, when she met Academy Award-winning filmmaker Armando Bó at the José Ignacio International Film Festival (JIIFF). She subsequently joined his production company, Rebolucion, contributing to the production of an international commercial for WhatsApp. She later worked on a Disney+ production with Pampa Films.',
+    'Her experience in film and fashion also includes collaborating with Los Angeles-based filmmaker Clara Cullen and creating behind-the-scenes content for designer Gabriela Hearst’s Fall 2025 Ready-to-Wear runway show in Paris.',
+    'In New York, Isabella brought her cinematic and editorial sensibility to David Zwirner, one of the world’s leading contemporary art galleries, contributing to digital content and audience development. She later joined Leitzes & Co., a New York-based strategic brand partnerships agency, working on projects spanning fashion, technology and contemporary culture involving brands such as David Yurman, Spotify, Tinder, and LoveShackFancy.',
+    'She currently works in digital strategy and content creation at Endeavor in New York, where she has helped lead the launch and creative direction of its global TikTok channel, translating entrepreneurship and business into contemporary digital narratives.',
   ],
   img: 'bio-portrait.jpg',
   press: [
