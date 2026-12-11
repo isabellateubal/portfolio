@@ -194,7 +194,7 @@ export const bio = {
   paragraphs: [
     'Isabella Teubal is a creative and digital strategist working at the intersection of visual storytelling, culture and business. She graduated with honors from New York University’s Tisch School of the Arts, where she studied Cinema Studies.',
     'Her professional journey began when she met Academy Award-winning filmmaker Armando Bó at the José Ignacio International Film Festival (JIIFF) in Uruguay. She subsequently joined his production company, Rebolucion, contributing to the production of an international commercial for WhatsApp. She later worked on a Disney+ production with Pampa Films.',
-    'Her experience in film and fashion also includes collaborating with Los Angeles-based filmmaker Clara Cullen and creating content for Gabriela Hearst’s Fall 2025 RTW runway show in Paris.',
+    'Bridging the worlds of film and fashion, Isabella collaborated with Los Angeles-based filmmaker Clara Cullen, creating behind-the-scenes content for Gabriela Hearst’s Fall 2025 RTW runway show in Paris.',
     'In New York, Isabella brought her cinematic and editorial sensibility to David Zwirner, one of the world’s leading contemporary art galleries, contributing to digital content. She later joined Leitzes & Co., a strategic brand partnerships agency, working on projects spanning fashion, technology and contemporary culture involving brands such as David Yurman, Spotify, Tinder, and LoveShackFancy.',
     'She currently works in digital strategy and content creation at Endeavor in New York, where she led the launch and creative direction of its global TikTok channel.',
   ],
