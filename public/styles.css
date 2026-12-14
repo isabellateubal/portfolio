@@ -511,3 +511,7 @@ button.zoom:focus-visible { outline: 2px solid #000; outline-offset: 2px; }
 .decks a.tile { text-decoration: none; }
 .deck .grid { grid-template-columns: 1fr !important; }
 .pill.pill-down::after { content: none; }
+
+/* Home: soft shadow at the bottom of each big photo so the white title reads */
+.feature .photo::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 38%; background: linear-gradient(to top, rgba(0,0,0,0.42), rgba(0,0,0,0)); pointer-events: none; }
+.feature-caption { z-index: 1; }
