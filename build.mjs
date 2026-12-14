@@ -367,12 +367,15 @@ ${row(`<a href="${site.cvPdf}" download>Download PDF</a>`, '')}
 </article>` });
 }
 
+const bioPhoto = () => `<div class="bio-photo">${photo(bio.photo, { ratio: '3 / 4', alt: 'Isabella Teubal photographing from a boat', eager: true })}</div>`;
 function aboutPage() {
   return layout({ title: 'Bio/Contact', current: 'about', body: `
 <article class="text-page bio">
 <h1>Bio/Contact</h1>
+${bio.photoPlacement === 'top' ? bioPhoto() : ''}
 ${bio.paragraphs.map((t) => `<p>${esc(t)}</p>`).join('\n')}
 <p>Contact: <a href="mailto:${site.email}">${site.email}</a></p>
+${bio.photoPlacement === 'bottom' ? bioPhoto() : ''}
 </article>` });
 }
 

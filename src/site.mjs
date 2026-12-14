@@ -195,6 +195,7 @@ export const projectPages = [
 ];
 
 export const bio = {
+  photo: 'bio-camera.jpg', photoPlacement: 'bottom',   // 'top' (above the text) or 'bottom' (under Contact)
   paragraphs: [
     'Isabella Teubal is a creative and digital strategist working at the intersection of visual storytelling, culture and business. She graduated with honors from New York University’s Tisch School of the Arts, where she studied Cinema Studies.',
     'Her professional journey began when she met Academy Award-winning filmmaker Armando Bó at the José Ignacio International Film Festival (JIIFF) in Uruguay. She subsequently joined his production company, Rebolucion, contributing to the production of an international commercial for WhatsApp. She later worked on a Disney+ production with Pampa Films.',

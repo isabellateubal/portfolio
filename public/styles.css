@@ -515,3 +515,7 @@ button.zoom:focus-visible { outline: 2px solid #000; outline-offset: 2px; }
 /* Home: soft shadow at the bottom of each big photo so the white title reads */
 .feature .photo::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 38%; background: linear-gradient(to top, rgba(0,0,0,0.42), rgba(0,0,0,0)); pointer-events: none; }
 .feature-caption { z-index: 1; }
+
+.bio-photo { max-width: 420px; margin: 8px 0 32px; }
+.bio p + .bio-photo { margin-top: 40px; }
+@media (max-width: 600px) { .bio-photo { max-width: none; } }
