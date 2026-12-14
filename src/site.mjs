@@ -182,8 +182,12 @@ export const projectPages = [
     groups: [ { heading: 'ISLAA', images: Array.from({ length: 16 }, (_, i) => `islaa-${String(i + 1).padStart(2, '0')}.jpg`) } ] },
   { slug: 'sas', type: 'gallery', title: 'Solomonoff Architecture Studio',
     caption: 'Creative Associate & Digital Strategist. Concept and write social content for the studio’s exhibition design of Telenovela at Americas Society, and work with the founder on creative and digital strategy, including the Buenos Aires Biennial.', columns: 4, ratio: '310 / 413',
-    groups: [ { heading: 'Curation', images: ['sas-1.jpg', 'sas-2.jpg', 'sas-3.jpg', 'sas-4.jpg'],
+    groups: [ { heading: 'Curation', images: ['sas-new-1.jpg', 'sas-new-2.jpg', 'sas-new-3.jpg', 'sas-new-4.jpg', 'sas-1.jpg', 'sas-2.jpg', 'sas-3.jpg', 'sas-4.jpg'],
         links: [
+        'https://www.instagram.com/p/Dg7nopVkaeX/',
+        'https://www.instagram.com/p/DgsfAsxlVbI/',
+        'https://www.instagram.com/p/DgXyRb8lXvh/',
+        'https://www.instagram.com/p/DgNh0ftFf_1/',
         'https://www.instagram.com/p/DfFH1tolWbD/',
         'https://www.instagram.com/p/DdJpCfwFSqS/',
         'https://www.instagram.com/p/DdC5mPSlT6J/',
