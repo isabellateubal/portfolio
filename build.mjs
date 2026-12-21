@@ -84,7 +84,7 @@ ${body}
 
 // ── Grid pages (Work, Personal) ──────────────────────────────
 const tileGrid = (items) => `<section class="grid">${items.map((t, i) =>
-  `<a class="tile" href="/${t.slug}"><img src="/images/${t.tile || t.hero}" alt="" loading="${i < 4 ? 'eager' : 'lazy'}" decoding="async"><span>${esc(t.name)}</span></a>`).join('\n')}</section>`;
+  `<a class="tile" href="/${t.slug}"><img src="/images/${t.tile || t.hero}"${t.heroPos ? ` style="object-position:${t.heroPos}"` : ''} alt="" loading="${i < 4 ? 'eager' : 'lazy'}" decoding="async"><span>${esc(t.name)}</span></a>`).join('\n')}</section>`;
 
 function workPage() {
   return layout({ current: 'work', bodyClass: 'home', body: `
@@ -164,7 +164,7 @@ function projectPage(p, list, i, section) {
   if (p.layout === 'visual') {
     light = true;
     const work = p.youtube ? `<section class="solo">${youtube(p.youtube, p.name)}</section>`
-      : `<section class="masonry${p.media === 'shorts' || p.media === 'endeavor' ? ' tall' : ''}">${media.map(item).join('\n')}</section>`;
+      : `<section class="masonry${p.media === 'endeavor' ? ' tall' : p.media === 'shorts' ? ' wide' : p.grid ? (p.media === 'curation' ? ' even c6' : ' even') : ''}">${media.map(item).join('\n')}</section>`;
     body = `<section class="hero"><img src="/images/${p.hero}" alt="" ${p.heroPos ? `style="object-position:${p.heroPos}" ` : ''}fetchpriority="high"><h1>${esc(p.name)}</h1></section>
 <section class="pintro"><p class="statement">${esc(p.statement)}</p>${p.text ? `<p class="text">${esc(p.text)}</p>` : '<div></div>'}${roles}</section>
 ${work}${p.media === 'shorts' ? shortsLightbox : ''}`;
@@ -237,7 +237,7 @@ personal.forEach((p, i) => write(p.slug, projectPage(p, personal, i, 'personal')
 const writingTiles = projectSections.find((s) => s.heading === 'Writing').tiles;
 const zines = ['zine-1', 'zine-2'].filter((slug) => byslug[slug]).map((slug) => {
   const t = writingTiles.find((w) => w.href === `/${slug}`);
-  return { slug, name: byslug[slug].title, head: byslug[slug].title.toUpperCase(), layout: 'zine', media: 'zine', text: t ? t.label : '', roles: ['Writing'] };
+  return { slug, name: byslug[slug].title, head: byslug[slug].title, layout: 'zine', media: 'zine', text: t ? t.label : '', roles: ['Writing'] };
 });
 zines.forEach((p, i) => write(p.slug, projectPage(p, zines, i, 'work')));
 writeFileSync(join(OUT, '404.html'), notFoundPage());
