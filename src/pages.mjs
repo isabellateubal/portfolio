@@ -18,7 +18,7 @@ export const intro = [
 ];
 
 export const work = [
-  { slug: 'endeavor', name: 'Endeavor', layout: 'visual', hero: 'endeavor.jpg', media: 'endeavor',
+  { slug: 'endeavor', name: 'Endeavor', layout: 'visual', hero: 'endeavor-cover.jpg', media: 'endeavor',
     statement: 'Launched and led the creative direction of Endeavor’s global TikTok channel, @elsewherebyendeavor.',
     text: endeavor.caption, roles: ['Social Strategy', 'TikTok Launch', 'Content Creation', 'Copywriting'] },
   { slug: 'dz', grid: true, name: 'David Zwirner', layout: 'visual', hero: 'david-zwirner.jpg', media: 'gallery',
