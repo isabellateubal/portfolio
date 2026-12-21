@@ -65,5 +65,5 @@ export const personal = [
 ];
 
 export const contact = {
-  areas: ['Digital Strategy', 'Content Creation', 'Social Media', 'Creative Direction', 'Video Production', 'Video Editing', 'Photography', 'Copywriting', 'Brand Partnerships'],
+  areas: ['Digital Strategy', 'Marketing', 'Content Creation', 'Social Media', 'Creative Direction', 'Video Production', 'Video Editing', 'Photography', 'Copywriting', 'Brand Partnerships'],
 };
