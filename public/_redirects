@@ -2,5 +2,7 @@
 https://isabellateubal.netlify.app/*  https://isabellateubal.com/:splat  301!
 /la  /shorts  301
 /la/  /shorts  301
-/contact  /about  301
-/contact/  /about  301
+/about  /contact  301
+/about/  /contact  301
+/projects  /  301
+/projects/  /  301

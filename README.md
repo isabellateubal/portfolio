@@ -8,7 +8,8 @@ A plain static website (HTML + CSS, no frameworks), rebuilt from the Figma desig
 |---|---|
 | `src/site.mjs` | **All the content**: intro text, home photos, project tiles, project pages, bio, links |
 | `build.mjs` | Turns the content into web pages. Run `node build.mjs` |
-| `public/styles.css` | The look: fonts, spacing, layout, mobile rules |
+| `src/pages.mjs` | Work/Personal order, project page text and roles, Contact page list |
+| `public/site.css` | The look: fonts, spacing, layout, mobile rules |
 | `public/images/` | Photos, already resized for the web |
 | `public/isabella-teubal-cv.pdf` | The CV that the "CV" link opens |
 | `dist/` | The finished site that gets uploaded (made by the build, don't edit by hand) |

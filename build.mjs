@@ -1,163 +1,137 @@
 // Builds the site into ./dist — run with:  node build.mjs
+// Layout: name top-left, Work / Personal / CV / Contact; a grid of project tiles;
+// project pages with a full-width cover, a short statement, roles, then the work.
 import { mkdirSync, rmSync, writeFileSync, cpSync } from 'node:fs';
 import { join } from 'node:path';
-import { site, homeFeatures, projectSections, decks, projectPages, bio, textPages, personalCuration, cv, endeavor } from './src/site.mjs';
+import { site, projectSections, projectPages, bio, personalCuration, cv, endeavor } from './src/site.mjs';
 import { photoPages } from './src/photo-pages.mjs';
+import { intro, work, personal, contact } from './src/pages.mjs';
 
 const OUT = 'dist';
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const isExternal = (href) => /^(https?:|mailto:)/.test(href);
 const linkAttrs = (href) => `href="${esc(href)}"${isExternal(href) && !href.startsWith('mailto:') ? ' target="_blank" rel="noopener"' : ''}`;
 
-// A photo framed exactly like in Figma (see `crop` in src/site.mjs)
-function photo(img, { crop, alt = '', ratio, eager = false } = {}) {
-  const style = ratio ? ` style="aspect-ratio:${ratio}"` : '';
-  const load = eager ? 'eager' : 'lazy';
-  const imgStyle = crop
-    ? ` class="cropped" style="width:${crop.w}%;height:${crop.h}%;left:${crop.l}%;top:${crop.t}%"`
-    : '';
-  return `<div class="photo"${style}><img src="/images/${img}" alt="${esc(alt)}" loading="${load}" decoding="async"${imgStyle}></div>`;
-}
+const linkedinIcon = '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><rect x="2.5" y="2.5" width="19" height="19" rx="3" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M7.2 10v7M7.2 7.1v.1M11 17v-4.2c0-1.6 1-2.6 2.4-2.6s2.2 1 2.2 2.6V17M11 10v7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>';
+const mailIcon = '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><rect x="3" y="5.5" width="18" height="13" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M3.5 6.5l8.5 7 8.5-7" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>';
 
-const logo = `<img src="/images/logo.png" alt="Isabella Teubal — home" width="56" height="56">`;
-
-function layout({ title, body, current, bodyClass = '' }) {
-  const nav = [
-    ['Projects', '/projects', 'projects'],
-    ['CV', site.cv, 'cv'],
-    ['Bio/Contact', '/about', 'about'],
-  ].map(([label, href, key]) =>
-    `<a href="${href}"${key === current ? ' aria-current="page"' : ''}>${label}</a>`
-  ).join('');
+// ── Shared page frame ─────────────────────────────────────────
+function layout({ title, body, current, bodyClass = '', light = false }) {
+  const nav = [['Work', '/', 'work'], ['Personal', '/personal', 'personal'], ['CV', '/cv', 'cv'], ['Contact', '/contact', 'contact']]
+    .map(([label, href, key]) => `<a href="${href}"${key === current ? ' class="on" aria-current="page"' : ''}>${label}</a>`).join('');
+  const full = title ? `${title} — ${site.name}` : site.name;
   return `<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>${esc(title ? `${title} — ${site.name}` : site.name)}</title>
+<title>${esc(full)}</title>
 <meta name="description" content="${esc(site.intro)}">
 <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48.png">
 <link rel="icon" type="image/png" sizes="512x512" href="/favicon-512.png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="${esc(site.name)}">
-<meta property="og:title" content="${esc(title ? `${title} — ${site.name}` : site.name)}">
+<meta property="og:title" content="${esc(full)}">
 <meta property="og:description" content="${esc(site.previewText)}">
 <meta property="og:image" content="${site.url}/og-image.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="${site.url}/og-image.jpg">
-<link rel="stylesheet" href="/styles.css">
+<link rel="stylesheet" href="/site.css">
 </head>
-<body${bodyClass ? ` class="${bodyClass}"` : ''}>
-<header class="site-header">
-  <a class="logo" href="/">${logo}</a>
-  <nav>${nav}</nav>
+<body class="${[bodyClass, light ? 'over-hero' : ''].filter(Boolean).join(' ')}">
+<header class="hd">
+  <a class="brand" href="/">isabella teubal</a>
+  <nav class="nav" id="nav">${nav}</nav>
+  <button class="burger" type="button" aria-label="Menu" aria-controls="nav" aria-expanded="false"></button>
 </header>
 <main>
 ${body}
 </main>
-<footer class="site-footer">
-  <nav>
-    <a href="mailto:${site.email}">Email</a>
-    <a href="${site.linkedin}" target="_blank" rel="noopener">LinkedIn</a>
-  </nav>
+<footer class="ft">
+  <small>${esc(site.name)}</small>
+  <span class="ic"><a href="${site.linkedin}" target="_blank" rel="noopener" aria-label="LinkedIn">${linkedinIcon}</a><a href="mailto:${site.email}" aria-label="Email">${mailIcon}</a></span>
 </footer>
+<script>
+(function () {
+  var b = document.querySelector('.burger');
+  b.addEventListener('click', function () {
+    var open = document.body.classList.toggle('menu-open');
+    b.setAttribute('aria-expanded', open ? 'true' : 'false');
+  });
+})();
+(function () {
+  // looping videos load and play only while on screen
+  var vids = document.querySelectorAll('video[data-src]:not(.lb-src)');
+  if (!vids.length) return;
+  if (!('IntersectionObserver' in window)) { vids.forEach(function (v) { v.src = v.dataset.src; v.play(); }); return; }
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) {
+      var v = e.target;
+      if (e.isIntersecting) { if (!v.src) v.src = v.dataset.src; var p = v.play(); if (p) p.catch(function () {}); }
+      else v.pause();
+    });
+  }, { rootMargin: '200px' });
+  vids.forEach(function (v) { io.observe(v); });
+})();
+</script>
 </body>
 </html>
 `;
 }
 
-const pill = (b) => `<div class="pill-row"><a class="pill${b.down ? ' pill-down' : ''}" ${linkAttrs(b.href)}${b.down ? ' download' : ''}>${esc(b.text)}</a></div>`;
+// ── Grid pages (Work, Personal) ──────────────────────────────
+const tileGrid = (items) => `<section class="grid">${items.map((t, i) =>
+  `<a class="tile" href="/${t.slug}"><img src="/images/${t.tile || t.hero}" alt="" loading="${i < 4 ? 'eager' : 'lazy'}" decoding="async"><span>${esc(t.name)}</span></a>`).join('\n')}</section>`;
 
-// ── Pages ─────────────────────────────────────────────────────
-function homePage() {
-  const features = homeFeatures.map((f, i) => {
-    const inner = `${photo(f.img, { crop: f.crop, ratio: f.ratio, alt: f.title, eager: i === 0 })}
-    <p class="feature-caption"><strong>${esc(f.title)}</strong><em>${esc(f.subtitle)}</em></p>`;
-    return f.href
-      ? `<a class="feature" href="${f.href}">${inner}</a>`
-      : `<div class="feature">${inner}</div>`;
-  }).join('\n');
-  return layout({ body: `
-<p class="intro">${esc(site.intro)}</p>
-<section class="features">
-${features}
-</section>
-<div class="pill-row more"><a class="pill" href="/projects">More Projects</a></div>` });
+function workPage() {
+  return layout({ current: 'work', bodyClass: 'home', body: `
+<section class="intro-band">${intro.map((t) => `<p>${esc(t)}</p>`).join('')}</section>
+${tileGrid(work)}` });
+}
+function personalPage() {
+  return layout({ title: 'Personal', current: 'personal', body: tileGrid(personal) });
 }
 
-function projectsPage() {
-  const slug = (t) => t.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
-  const sections = projectSections.map((s) => {
-    const tiles = s.tiles.map((t) => {
-      const external = t.href && isExternal(t.href);
-      const inner = `${photo(t.img, { crop: t.crop, ratio: '380 / 220', alt: t.label })}
-      <p class="tile-label"><span>${esc(t.label)}</span></p>`;
-      return t.href ? `<a class="tile" ${linkAttrs(t.href)}>${inner}</a>` : `<div class="tile">${inner}</div>`;
-    }).join('\n');
-    return `<section class="tile-section" id="${slug(s.heading)}"><h2>${esc(s.heading)}</h2><div class="tiles">${tiles}</div></section>`;
-  }).join('\n');
-  const cats = [...projectSections.map((s) => s.heading), 'Decks'];
-  const index = `<nav class="proj-index" aria-label="Project types">
-<a href="#all" data-filter="all" class="on">All</a>
-${cats.map((c) => `<a href="#${slug(c)}" data-filter="${slug(c)}">${esc(c)}</a>`).join('\n')}
-</nav>`;
-  return layout({ title: 'Projects', current: 'projects', body: `
-<div class="projects with-index">
-${index}
-<div class="proj-list">
-${sections}
-<section class="tile-section decks" id="decks"><h2>Decks</h2><div class="tiles">${decks.tiles.map((t) => `<a class="tile" href="${t.href}">${photo(t.img, { ratio: '16 / 9', alt: t.label })}<p class="tile-label"><span>${esc(t.label)}</span></p></a>`).join('')}</div><p class="decks-more">${esc(decks.text).replace('access', `<a class="inline-link" ${linkAttrs(decks.href)}>access</a>`)}</p></section>
-</div>
-</div>
-<script>
-(function () {
-  var links = document.querySelectorAll('.proj-index a');
-  var secs = document.querySelectorAll('.proj-list .tile-section');
-  function show(f) {
-    if (!f || !document.getElementById(f)) f = 'all';
-    secs.forEach(function (s) { s.hidden = f !== 'all' && s.id !== f; });
-    links.forEach(function (a) { a.classList.toggle('on', a.dataset.filter === f); });
+// ── Project pages ────────────────────────────────────────────
+const byslug = Object.fromEntries(projectPages.map((p) => [p.slug, p]));
+const photo = Object.fromEntries(photoPages.map((p) => [p.slug, p]));
+// photo-essay images, in reading order (top to bottom, left to right)
+const essayImgs = (slug) => {
+  const p = photo[slug];
+  if (p.rows) return p.rows.flat().map((id) => `${slug}-${id}.jpg`);
+  return [...p.photos].sort((a, b) => (Math.round(a[2] / 200) - Math.round(b[2] / 200)) || (a[1] - b[1])).map((x) => `${slug}-${x[0]}.jpg`);
+};
+const galleryMedia = (slug) => byslug[slug].groups.flatMap((g) => g.images.map((img, i) => ({ img, href: g.links && g.links[i] })));
+
+function mediaFor(p) {
+  switch (p.media) {
+    case 'endeavor': return endeavor.sections.flatMap((s) => s.items).filter(Boolean).map((i) => ({ img: i.img, video: i.video, href: i.href, pos: i.pos }));
+    case 'gallery': return galleryMedia(p.slug);
+    case 'essay': return essayImgs(p.slug).map((img) => ({ img }));
+    case 'curation': return personalCuration.images.map((img) => ({ img, href: personalCuration.link }));
+    case 'shorts': return byslug.shorts.videos.map(([v]) => ({ video: v, img: v.replace('.mp4', '.jpg'), short: true }));
+    case 'deck': return byslug[p.slug].groups[0].images.map((img) => ({ img }));
+    case 'zine': return byslug[p.slug].images.map((img) => ({ img }));
+    default: return [];
   }
-  links.forEach(function (a) {
-    a.addEventListener('click', function (e) {
-      e.preventDefault();
-      var f = a.dataset.filter;
-      history.replaceState(null, '', f === 'all' ? location.pathname : '#' + f);
-      show(f);
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    });
-  });
-  window.addEventListener('hashchange', function () { show(location.hash.slice(1)); });
-  show(location.hash.slice(1));
-})();
-</script>` });
 }
 
-function projectPage(p) {
-  let body;
-  if (p.type === 'film') {
-    const media = p.youtube
-      ? `<div class="photo video" style="aspect-ratio:16 / 9"><iframe src="https://www.youtube-nocookie.com/embed/${p.youtube}" title="${esc(p.title)}" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe></div>`
-      : photo(p.img, { crop: p.crop, ratio: '1149 / 669', alt: p.title, eager: true });
-    body = `<article class="film">
-<h1>${esc(p.title)}<em>${esc(p.role)}</em></h1>
-${media}
-</article>`;
-  } else if (p.type === 'shorts') {
-    // even grid of same-size tiles (videos are trimmed to fit, like the Projects page)
-    const items = p.videos.map(([file, w, h]) => {
-      const poster = file.replace(/\.mp4$/, '.jpg');
-      return `<button class="short" type="button" aria-label="Play video"><video data-src="/videos/${file}" poster="/images/${poster}" muted loop playsinline preload="none"></video></button>`;
-    }).join('\n');
-    body = `<article class="shorts">
-<h1>${esc(p.title)}</h1>${p.subtitle ? `<p class="gallery-sub shorts-sub">${esc(p.subtitle)}</p>` : ''}
-<div class="shorts-grid">
-${items}
-</div>
-</article>
+const item = (m) => {
+  const pos = m.pos ? ` style="object-position:${m.pos}"` : '';
+  const inner = m.video
+    ? `<video data-src="/videos/${m.video}"${m.img ? ` poster="/images/${m.img}"` : ''} muted loop playsinline preload="none"></video>`
+    : `<img src="/images/${m.img}" alt="" loading="lazy" decoding="async"${pos}>`;
+  if (m.short) return `<button class="short" type="button" aria-label="Play video with sound">${inner}</button>`;
+  return m.href ? `<a class="m" ${linkAttrs(m.href)}>${inner}</a>` : `<div class="m">${inner}</div>`;
+};
+
+const youtube = (id, title) => `<div class="yt"><iframe src="https://www.youtube-nocookie.com/embed/${id}" title="${esc(title)}" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe></div>`;
+const button = (b) => b ? `<p class="btn-row"><a class="btn" ${linkAttrs(b.href)}${b.down ? ' download' : ''}>${esc(b.text)}</a></p>` : '';
+
+const shortsLightbox = `
 <div class="lightbox" hidden role="dialog" aria-modal="true" aria-label="Video player">
   <button class="lb-close" type="button" aria-label="Close">×</button>
   <button class="lb-nav lb-prev" type="button" aria-label="Previous video">←</button>
@@ -166,189 +140,50 @@ ${items}
 </div>
 <script>
 (function () {
-  // click a video to watch it full screen, with sound; arrows / swipe to go through them
-  var tiles = Array.prototype.slice.call(document.querySelectorAll('.shorts .short'));
+  var tiles = Array.prototype.slice.call(document.querySelectorAll('.short'));
   var lb = document.querySelector('.lightbox'), lv = lb.querySelector('.lb-video'), cur = 0;
-  function open(i) {
-    cur = (i + tiles.length) % tiles.length;
-    lv.src = tiles[cur].querySelector('video').dataset.src;
-    lv.muted = false;
-    lb.hidden = false; document.body.style.overflow = 'hidden';
-    var p = lv.play(); if (p) p.catch(function () {});
-  }
+  function open(i) { cur = (i + tiles.length) % tiles.length; lv.src = tiles[cur].querySelector('video').dataset.src; lv.muted = false; lb.hidden = false; document.body.style.overflow = 'hidden'; var p = lv.play(); if (p) p.catch(function () {}); }
   function close() { lv.pause(); lv.removeAttribute('src'); lv.load(); lb.hidden = true; document.body.style.overflow = ''; tiles[cur].focus(); }
   tiles.forEach(function (t, i) { t.addEventListener('click', function () { open(i); }); });
   lb.querySelector('.lb-close').addEventListener('click', close);
   lb.querySelector('.lb-prev').addEventListener('click', function () { open(cur - 1); });
   lb.querySelector('.lb-next').addEventListener('click', function () { open(cur + 1); });
   lb.addEventListener('click', function (e) { if (e.target === lb) close(); });
-  document.addEventListener('keydown', function (e) {
-    if (lb.hidden) return;
-    if (e.key === 'Escape') close();
-    else if (e.key === 'ArrowRight') open(cur + 1);
-    else if (e.key === 'ArrowLeft') open(cur - 1);
-  });
-  var x0 = null;
-  lb.addEventListener('touchstart', function (e) { x0 = e.touches[0].clientX; }, { passive: true });
-  lb.addEventListener('touchend', function (e) {
-    if (x0 === null) return; var dx = e.changedTouches[0].clientX - x0; x0 = null;
-    if (Math.abs(dx) > 50) open(cur + (dx < 0 ? 1 : -1));
-  });
-})();
-(function () {
-  // load and play each video only while it is on screen
-  var vids = document.querySelectorAll('.shorts video');
-  if (!('IntersectionObserver' in window)) { vids.forEach(function (v) { v.src = v.dataset.src; v.play(); }); return; }
-  var io = new IntersectionObserver(function (entries) {
-    entries.forEach(function (e) {
-      var v = e.target;
-      if (e.isIntersecting) { if (!v.src) v.src = v.dataset.src; var p = v.play(); if (p) p.catch(function () {}); }
-      else v.pause();
-    });
-  }, { rootMargin: '200px' });
-  vids.forEach(function (v) { io.observe(v); });
-})();
-</script>`;
-  } else if (p.type === 'zine') {
-    body = `<article class="zine">
-<h1 class="visually-hidden">${esc(p.title)}</h1>
-${p.images.map((img, i) => photo(img, { ratio: '1092 / 743', alt: `${p.title} spread ${i + 1}`, eager: i === 0 })).join('\n')}
-${pill(p.button)}
-</article>`;
-  } else if (p.type === 'gallery') {
-    body = `<article class="gallery${p.deck ? ' deck' : ''}" style="--cols:${p.columns}">
-${p.caption ? `<header class="proj-head"><h1>${esc(p.title)}</h1><p class="proj-caption">${esc(p.caption)}</p></header>` : `<h1 class="visually-hidden">${esc(p.title)}</h1>`}
-${p.groups.map((g, gi) => `<section>${g.heading ? `<h2>${esc(g.heading)}</h2>` : ''}${gi === 0 && p.subtitle ? `<p class="gallery-sub">${esc(p.subtitle)}</p>` : ''}<div class="grid">${g.images.map((img, i) => { const ph = photo(img, { ratio: p.ratio, alt: '' }); const href = g.links && g.links[i]; if (p.zoom) return `<button class="zoom" type="button" data-full="/images/${img}" aria-label="View full size">${ph}</button>`; return href ? `<a class="tile" ${linkAttrs(href)}>${ph}</a>` : ph; }).join('')}</div></section>`).join('\n')}
-${p.button ? pill(p.button) : ''}
-</article>${p.zoom ? `
-<div class="lightbox" hidden role="dialog" aria-modal="true" aria-label="Photo viewer">
-  <button class="lb-close" type="button" aria-label="Close">×</button>
-  <button class="lb-nav lb-prev" type="button" aria-label="Previous photo">←</button>
-  <img class="lb-img" alt="">
-  <button class="lb-nav lb-next" type="button" aria-label="Next photo">→</button>
-</div>
-<script>
-(function () {
-  var items = Array.prototype.slice.call(document.querySelectorAll('.gallery .zoom'));
-  var lb = document.querySelector('.lightbox'), im = lb.querySelector('.lb-img'), cur = 0;
-  function open(i) { cur = (i + items.length) % items.length; im.src = items[cur].dataset.full; lb.hidden = false; document.body.style.overflow = 'hidden'; }
-  function close() { lb.hidden = true; im.removeAttribute('src'); document.body.style.overflow = ''; items[cur].focus(); }
-  items.forEach(function (b, i) { b.addEventListener('click', function () { open(i); }); });
-  lb.querySelector('.lb-close').addEventListener('click', close);
-  lb.querySelector('.lb-prev').addEventListener('click', function () { open(cur - 1); });
-  lb.querySelector('.lb-next').addEventListener('click', function () { open(cur + 1); });
-  lb.addEventListener('click', function (e) { if (e.target === lb) close(); });
-  document.addEventListener('keydown', function (e) {
-    if (lb.hidden) return;
-    if (e.key === 'Escape') close(); else if (e.key === 'ArrowRight') open(cur + 1); else if (e.key === 'ArrowLeft') open(cur - 1);
-  });
+  document.addEventListener('keydown', function (e) { if (lb.hidden) return; if (e.key === 'Escape') close(); else if (e.key === 'ArrowRight') open(cur + 1); else if (e.key === 'ArrowLeft') open(cur - 1); });
   var x0 = null;
   lb.addEventListener('touchstart', function (e) { x0 = e.touches[0].clientX; }, { passive: true });
   lb.addEventListener('touchend', function (e) { if (x0 === null) return; var dx = e.changedTouches[0].clientX - x0; x0 = null; if (Math.abs(dx) > 50) open(cur + (dx < 0 ? 1 : -1)); });
 })();
-</script>` : ''}`;
+</script>`;
+
+function projectPage(p, list, i, section) {
+  const prev = list[(i - 1 + list.length) % list.length], next = list[(i + 1) % list.length];
+  const roles = p.roles && p.roles.length ? `<ul class="roles">${p.roles.map((r) => `<li>${esc(r)}</li>`).join('')}</ul>` : '<div></div>';
+  const media = mediaFor(p);
+  let body, light = false;
+  if (p.layout === 'visual') {
+    light = true;
+    const work = p.youtube ? `<section class="solo">${youtube(p.youtube, p.name)}</section>`
+      : `<section class="masonry${p.media === 'shorts' || p.media === 'endeavor' ? ' tall' : ''}">${media.map(item).join('\n')}</section>`;
+    body = `<section class="hero"><img src="/images/${p.hero}" alt="" ${p.heroPos ? `style="object-position:${p.heroPos}" ` : ''}fetchpriority="high"><h1>${esc(p.name)}</h1></section>
+<section class="pintro"><p class="statement">${esc(p.statement)}</p>${p.text ? `<p class="text">${esc(p.text)}</p>` : '<div></div>'}${roles}</section>
+${work}${p.media === 'shorts' ? shortsLightbox : ''}`;
+  } else if (p.layout === 'writing') {
+    const tiles = projectSections.find((s) => s.heading === 'Writing').tiles;
+    body = `<section class="pintro text-head"><h1 class="head">${esc(p.head)}</h1><p class="text">${esc(p.text)}</p>${roles}</section>
+<section class="wgrid">${tiles.map((t) => `<a ${linkAttrs(t.href)}><img src="/images/${t.img}" alt="" loading="lazy" decoding="async"><p>${esc(t.label)}</p></a>`).join('\n')}</section>`;
+  } else { // deck / zine: slides stacked in the centre
+    const src = byslug[p.slug];
+    body = `<section class="pintro text-head"><h1 class="head">${esc(p.head)}</h1><p class="text">${esc(p.text)}</p>${roles}</section>
+<section class="slides${p.layout === 'zine' ? ' zine' : ''}">${media.map((m, k) => `<img src="/images/${m.img}" alt="" loading="${k < 2 ? 'eager' : 'lazy'}" decoding="async">`).join('\n')}</section>
+${button(src.button)}`;
   }
-  return layout({ title: p.title, body });
+  return layout({ title: p.name, current: section, light, bodyClass: `proj ${p.layout}`, body: `${body}
+<nav class="pn"><a href="/${prev.slug}">‹&nbsp;&nbsp;${esc(prev.name)}</a><a href="/${next.slug}">${esc(next.name)}&nbsp;&nbsp;›</a></nav>` });
 }
 
-// Photo essays: photos placed exactly as in Figma, scaled to the screen width
-function photoPage(p) {
-  if (p.rows) {
-    const rows = p.rows.map((ids) => `<div class="ed-row" style="--n:${ids.length}">${ids.map((id, i) =>
-      `<div class="photo" style="aspect-ratio:${ids.length === 1 ? '3 / 2' : '4 / 5'}"><img src="/images/${p.slug}-${id}.jpg" alt="" loading="${i < 2 ? 'eager' : 'lazy'}" decoding="async"></div>`).join('')}</div>`).join('\n');
-    const intro = p.intro ? `<p class="essay-intro">${p.intro.map(esc).join('<br>')}</p>` : '';
-    return layout({ title: p.title, body: `
-<article class="essay ed">
-<h1>${esc(p.title)}</h1>
-${intro}
-<div class="ed-rows">
-${rows}
-</div>
-${p.button ? pill(p.button) : ''}
-</article>` });
-  }
-  const W = 1280;
-  const top = Math.min(...p.photos.map((x) => x[2]));
-  const bottom = Math.max(...p.photos.map((x) => x[2] + x[4]));
-  const H = bottom - top;
-  const items = p.photos.map(([id, x, y, w, h, crop], i) => {
-    const box = `left:${(x / W * 100).toFixed(3)}%;top:${((y - top) / H * 100).toFixed(3)}%;width:${(w / W * 100).toFixed(3)}%;height:${(h / H * 100).toFixed(3)}%`;
-    const img = crop
-      ? `<img class="cropped" src="/images/${p.slug}-${id}.jpg" alt="" loading="lazy" decoding="async" style="width:${crop[0]}%;height:${crop[1]}%;left:${crop[2]}%;top:${crop[3]}%">`
-      : `<img src="/images/${p.slug}-${id}.jpg" alt="" loading="lazy" decoding="async">`;
-    return p.link
-      ? `<a class="photo canvas-link" ${linkAttrs(p.link)} style="position:absolute;${box}">${img}</a>`
-      : `<div class="photo" style="position:absolute;${box}">${img}</div>`;
-  }).join('\n');
-  const intro = p.intro ? `<p class="essay-intro">${p.intro.map(esc).join('<br>')}</p>` : '';
-  return layout({ title: p.title, body: `
-<article class="essay">
-<h1>${esc(p.title)}</h1>
-${intro}
-<div class="canvas" style="aspect-ratio:${W} / ${H}">
-${items}
-</div>
-${p.button ? pill(p.button) : ''}
-</article>` });
-}
-
-// ── Endeavor: one even grid of 16:9 tiles (title only) ─────────
-// Items come from all sections in src/site.mjs, in order. Videos loop silently.
-function endeavorPage(e) {
-  const items = e.sections.flatMap((sec) => sec.items).filter(Boolean);
-  const cell = (item) => {
-    const pos = item.pos ? ` style="object-position:${item.pos}"` : '';
-    const inner = item.video
-      ? `<video data-src="/videos/${item.video}"${item.img ? ` poster="/images/${item.img}"` : ''} muted loop playsinline preload="none"></video>`
-      : item.img ? `<img src="/images/${item.img}" alt="" loading="lazy" decoding="async"${pos}>` : '';
-    const box = `<div class="short">${inner}</div>`;
-    return item.href ? `<a class="tile" ${linkAttrs(item.href)}>${box}</a>` : box;
-  };
-  return layout({ title: e.title, body: `
-<article class="shorts endv-flat">
-<h1>${esc(e.heading || e.title)}</h1>${e.subheading ? `<p class="gallery-sub endv-sub">${esc(e.subheading)}</p>` : ''}${e.caption ? `<p class="proj-caption endv-caption">${esc(e.caption)}</p>` : ''}
-${e.sections.filter((sec) => sec.items.some(Boolean)).map((sec) => `${sec.label ? `<h2 class="endv-row-label">${esc(sec.label)}</h2>` : ''}<div class="shorts-grid">
-${sec.items.filter(Boolean).map(cell).join('\n')}
-</div>`).join('\n')}
-</article>
-<script>
-(function () {
-  var vids = document.querySelectorAll('.endv-flat video');
-  if (!('IntersectionObserver' in window)) { vids.forEach(function (v) { v.src = v.dataset.src; v.play(); }); return; }
-  var io = new IntersectionObserver(function (entries) {
-    entries.forEach(function (e) {
-      var v = e.target;
-      if (e.isIntersecting) { if (!v.src) v.src = v.dataset.src; var p = v.play(); if (p) p.catch(function () {}); }
-      else v.pause();
-    });
-  }, { rootMargin: '200px' });
-  vids.forEach(function (v) { io.observe(v); });
-})();
-</script>` });
-}
-
-function textPage(p) {
-  return layout({ title: p.title, body: `
-<article class="prose">
-<h1>${esc(p.title)}</h1>
-${p.html}
-</article>` });
-}
-
-function personalCurationPage(p) {
-  // still grid, edge to edge, no gaps; every photo opens Instagram
-  const cells = p.images.map((img, i) =>
-    `<a class="tile" ${linkAttrs(p.link)} aria-label="Open Instagram"><div class="photo" style="aspect-ratio:4 / 5"><img src="/images/${img}" alt="" loading="${i < 12 ? 'eager' : 'lazy'}" decoding="async" draggable="false"></div></a>`).join('');
-  return layout({ title: p.title, body: `
-<article class="curation">
-<h1>${esc(p.title)}</h1>
-<div class="curation-text curation-sub">${p.html}</div>
-<div class="curation-grid">${cells}</div>
-</article>` });
-}
-
+// ── CV ───────────────────────────────────────────────────────
 function cvPage() {
-  // minimal two-column CV: section label on the left, plain lines on the right
   const org = (e) => e.href ? `<a href="${e.href}">${esc(e.org)}</a>` : esc(e.org);
   const row = (label, html) => `<div class="cv3-row"><div class="cv3-label">${label}</div><div class="cv3-text">${html}</div></div>`;
   const block = (lines) => `<p>${lines.filter(Boolean).join('<br>')}</p>`;
@@ -367,25 +202,24 @@ ${row(`<a href="${site.cvPdf}" download>Download PDF</a>`, '')}
 </article>` });
 }
 
-const bioPhoto = () => `<div class="bio-photo">${photo(bio.photo, { ratio: '3 / 4', alt: 'Isabella Teubal photographing from a boat', eager: true })}</div>`;
-function aboutPage() {
-  return layout({ title: 'Bio/Contact', current: 'about', body: `
-<article class="text-page bio">
-<h1>Bio/Contact</h1>
-${bio.photoPlacement === 'top' ? bioPhoto() : ''}
-${bio.paragraphs.map((t) => `<p>${esc(t)}</p>`).join('\n')}
-<p>Contact: <a href="mailto:${site.email}">${site.email}</a></p>
-${bio.photoPlacement === 'bottom' ? bioPhoto() : ''}
-</article>` });
+// ── Contact ──────────────────────────────────────────────────
+function contactPage() {
+  return layout({ title: 'Contact', current: 'contact', body: `
+<section class="contact">
+  <img class="ph" src="/images/${bio.photo}" alt="Isabella Teubal photographing from a boat" fetchpriority="high">
+  <div class="areas"><h2>Areas of Expertise</h2><ul>${contact.areas.map((a) => `<li>${esc(a)}</li>`).join('')}</ul></div>
+  <div class="bio">
+    ${bio.paragraphs.map((t) => `<p>${esc(t)}</p>`).join('\n    ')}
+    <div class="email"><b>Email</b><a href="mailto:${site.email}">${site.email}</a></div>
+  </div>
+</section>` });
 }
-
 
 function notFoundPage() {
-  return layout({ title: 'Page not found', body: `
-<article class="text-page contact"><p><strong>This page doesn’t exist.</strong><br><a href="/">Back to the home page</a></p></article>` });
+  return layout({ title: 'Page not found', body: `<section class="notfound"><p>This page doesn’t exist.<br><a href="/">Back to the home page</a></p></section>` });
 }
 
-// ── Write everything ──────────────────────────────────────────
+// ── Write everything ─────────────────────────────────────────
 rmSync(OUT, { recursive: true, force: true });
 cpSync('public', OUT, { recursive: true });
 const write = (path, html) => {
@@ -393,14 +227,18 @@ const write = (path, html) => {
   mkdirSync(dir, { recursive: true });
   writeFileSync(join(dir, 'index.html'), html);
 };
-write('', homePage());
-write('projects', projectsPage());
-write('about', aboutPage());
-for (const p of projectPages) write(p.slug, projectPage(p));
-for (const p of photoPages) write(p.slug, photoPage(p));
-for (const p of textPages) write(p.slug, textPage(p));
-write(personalCuration.slug, personalCurationPage(personalCuration));
+write('', workPage());
+write('personal', personalPage());
+write('contact', contactPage());
 write('cv', cvPage());
-write(endeavor.slug, endeavorPage(endeavor));
+work.forEach((p, i) => write(p.slug, projectPage(p, work, i, 'work')));
+personal.forEach((p, i) => write(p.slug, projectPage(p, personal, i, 'personal')));
+// the two Helios zine articles linked from the Writing page
+const writingTiles = projectSections.find((s) => s.heading === 'Writing').tiles;
+const zines = ['zine-1', 'zine-2'].filter((slug) => byslug[slug]).map((slug) => {
+  const t = writingTiles.find((w) => w.href === `/${slug}`);
+  return { slug, name: byslug[slug].title, head: byslug[slug].title.toUpperCase(), layout: 'zine', media: 'zine', text: t ? t.label : '', roles: ['Writing'] };
+});
+zines.forEach((p, i) => write(p.slug, projectPage(p, zines, i, 'work')));
 writeFileSync(join(OUT, '404.html'), notFoundPage());
-console.log(`Built ${7 + projectPages.length + photoPages.length + textPages.length} pages into ./${OUT}`);
+console.log(`Built ${4 + work.length + personal.length + zines.length} pages into ./${OUT}`);
