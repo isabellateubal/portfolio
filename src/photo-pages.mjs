@@ -53,6 +53,7 @@ export const photoPages = [
       ['45720', '49bcc'],   // makeup, orange dress · cream knit
       ['d4a5f', '03a26'],   // lace dress · phone filming the screen
       ['b9fad'],            // finale in front of the screens
+      ['wall', 'v-1228', 'v-1205'],   // casting wall · backstage videos (v- = looping video)
     ],
     intro: ['Gabriela Hearst Fall 2025 Ready-to-Wear, Paris.',
       'Direction of Clara Cullen as part of Bureau Future’s Paris production.',

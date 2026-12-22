@@ -113,7 +113,7 @@ function mediaFor(p) {
   switch (p.media) {
     case 'endeavor': return endeavor.sections.flatMap((s) => s.items).filter(Boolean).map((i) => ({ img: i.img, video: i.video, href: i.href, pos: i.pos }));
     case 'gallery': return galleryMedia(p.slug);
-    case 'essay': return essayImgs(p.slug).map((img) => ({ img }));
+    case 'essay': return essayImgs(p.slug).map((img) => img.includes('-v-') ? { img, video: img.replace('.jpg', '.mp4') } : { img });
     case 'curation': return personalCuration.images.map((img) => ({ img, href: personalCuration.link }));
     case 'shorts': return byslug.shorts.videos.map(([v]) => ({ video: v, img: v.replace('.mp4', '.jpg'), short: true }));
     case 'deck': return byslug[p.slug].groups[0].images.map((img) => ({ img }));

@@ -57,7 +57,7 @@ button { font: inherit; color: inherit; }
 .masonry.wide { columns: auto; display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
 .masonry.wide video, .masonry.wide img { aspect-ratio: 16 / 9; object-fit: cover; }
 .masonry.even { columns: auto; display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
-.masonry.even img { aspect-ratio: 4 / 5; object-fit: cover; }
+.masonry.even img, .masonry.even video { aspect-ratio: 4 / 5; object-fit: cover; width: 100%; display: block; }
 .masonry.even.c6 { grid-template-columns: repeat(6, 1fr); }
 .masonry.tall video, .masonry.tall img { aspect-ratio: 9 / 16; object-fit: cover; }
 .masonry a.m:hover { opacity: .85; }
