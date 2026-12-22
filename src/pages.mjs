@@ -13,7 +13,7 @@ import { endeavor, projectPages } from './site.mjs';
 const caption = (slug) => projectPages.find((p) => p.slug === slug).caption;
 
 export const intro = [
-  'Isabella Teubal is a creative and digital strategist working at the intersection of visual storytelling, culture and business. A graduate of NYU Tisch School of the Arts, she has created content for David Zwirner, Gabriela Hearst and Endeavor, where she led the launch and creative direction of its global TikTok channel.',
+  'Isabella Teubal is a creative and digital strategist working at the intersection of visual storytelling, culture and business.',
   'Based in New York.',
 ];
 

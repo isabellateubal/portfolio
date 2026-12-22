@@ -17,7 +17,7 @@ const mailIcon = '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="t
 
 // ── Shared page frame ─────────────────────────────────────────
 function layout({ title, body, current, bodyClass = '', light = false }) {
-  const nav = [['Work', '/', 'work'], ['Personal', '/personal', 'personal'], ['CV', '/cv', 'cv'], ['Contact', '/contact', 'contact']]
+  const nav = [['Work', '/work', 'work'], ['Personal', '/personal', 'personal'], ['CV', '/cv', 'cv'], ['Contact', '/contact', 'contact']]
     .map(([label, href, key]) => `<a href="${href}"${key === current ? ' class="on" aria-current="page"' : ''}>${label}</a>`).join('');
   const full = title ? `${title} — ${site.name}` : site.name;
   return `<!doctype html>
@@ -86,10 +86,13 @@ ${body}
 const tileGrid = (items) => `<section class="grid">${items.map((t, i) =>
   `<a class="tile" href="/${t.slug}"><img src="/images/${t.tile || t.hero}"${t.heroPos ? ` style="object-position:${t.heroPos}"` : ''} alt="" loading="${i < 4 ? 'eager' : 'lazy'}" decoding="async"><span>${esc(t.name)}</span></a>`).join('\n')}</section>`;
 
+function homePage() {
+  return layout({ bodyClass: 'landing', light: true, body: `
+<section class="landing-hero"><img src="/images/home.jpg" alt="Isabella Teubal" fetchpriority="high" decoding="async">
+<div class="landing-text">${intro.map((t) => `<p>${esc(t)}</p>`).join('')}</div></section>` });
+}
 function workPage() {
-  return layout({ current: 'work', bodyClass: 'home', body: `
-<section class="intro-band">${intro.map((t) => `<p>${esc(t)}</p>`).join('')}</section>
-${tileGrid(work)}` });
+  return layout({ title: 'Work', current: 'work', body: tileGrid(work) });
 }
 function personalPage() {
   return layout({ title: 'Personal', current: 'personal', body: tileGrid(personal) });
@@ -227,7 +230,8 @@ const write = (path, html) => {
   mkdirSync(dir, { recursive: true });
   writeFileSync(join(dir, 'index.html'), html);
 };
-write('', workPage());
+write('', homePage());
+write('work', workPage());
 write('personal', personalPage());
 write('contact', contactPage());
 write('cv', cvPage());
