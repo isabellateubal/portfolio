@@ -99,13 +99,13 @@ button { font: inherit; color: inherit; }
 .cv3 a:hover { opacity: .55; }
 
 /* Contact */
-.contact { display: grid; grid-template-columns: min(520px, 45%) min(560px, 48%); justify-content: center; grid-template-areas: "ph bio" "ar bio"; grid-template-rows: auto 1fr; column-gap: 56px; row-gap: 70px; padding: 40px var(--pad) 0; }
+.contact { display: grid; grid-template-columns: min(520px, 45%) min(560px, 48%); justify-content: center; grid-template-areas: "ph bio" "ar bio"; grid-template-rows: auto 1fr; column-gap: 56px; row-gap: 44px; padding: 40px var(--pad) 0; }
 .contact .ph { grid-area: ph; width: 100%; aspect-ratio: 3 / 4; object-fit: cover; }
 .contact .areas { grid-area: ar; }
 .contact .bio { grid-area: bio; }
 .contact h2 { font-size: 15px; font-weight: 400; margin: 0 0 18px; text-decoration: underline; text-underline-offset: 3px; }
-.contact ul { list-style: none; margin: 0; padding: 0; }
-.contact li { margin: 0 0 14px; font-size: 16px; line-height: 1.6; }
+.contact .area-line { margin: 0; font-size: 15px; line-height: 1.8; }
+.contact .area-line span { white-space: nowrap; }
 .contact .bio p { margin: 0 0 14px; font-size: 14px; line-height: 1.75; }
 .contact .email { margin-top: 46px; font-size: 14px; line-height: 1.6; }
 .contact .email b { display: block; font-weight: 600; margin-bottom: 8px; }

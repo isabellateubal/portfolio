@@ -210,7 +210,7 @@ function contactPage() {
   return layout({ title: 'Contact', current: 'contact', body: `
 <section class="contact">
   <img class="ph" src="/images/${bio.photo}" alt="Isabella Teubal photographing from a boat" fetchpriority="high">
-  <div class="areas"><h2>Areas of Expertise</h2><ul>${contact.areas.map((a) => `<li>${esc(a)}</li>`).join('')}</ul></div>
+  <div class="areas"><h2>Areas of Expertise</h2><p class="area-line">${contact.areas.map((a, i) => `<span>${esc(a)}${i < contact.areas.length - 1 ? ' ·' : ''}</span>`).join(' ')}</p></div>
   <div class="bio">
     ${bio.paragraphs.map((t) => `<p>${esc(t)}</p>`).join('\n    ')}
     <div class="email"><b>Email</b><a href="mailto:${site.email}">${site.email}</a></div>
