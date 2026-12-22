@@ -55,7 +55,7 @@ export const personal = [
   { slug: 'shorts', name: 'Shorts', layout: 'visual', hero: 'la.jpg', media: 'shorts', statement: 'Personal short videos.' },
   { slug: 'islaa', grid: true, name: 'ISLAA', layout: 'visual', hero: 'islaa.jpg', media: 'gallery',
     statement: 'Spring Week at The Institute for Studies on Latin American Art.',
-    text: 'Photos I took as a guest during Spring Week, a week of talks, a DJ set and the Carlos Cruz-Diez exhibition. A personal project, not a commission.' },
+    text: 'Photos I took as a guest during Spring Week, a week of talks, a DJ set and the Carlos Cruz-Diez exhibition. Personal project.' },
   essay('film', 'Film Photography', 'film-photography.jpg', { grid: true }),
   essay('greece', 'Greek Islands', 'greek-islands.jpg', { grid: true }),
   essay('storm-king', 'Storm King', 'storm-king.jpg', { grid: true }),
