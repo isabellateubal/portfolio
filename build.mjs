@@ -159,6 +159,57 @@ const shortsLightbox = `
 })();
 </script>`;
 
+const lockedScript = `<script>
+(function () {
+  var S = crypto.subtle, form = document.querySelector('.lock'), msg = form.querySelector('.lock-msg'), out = document.querySelector('.locked-decks');
+  var u8 = function (b64) { return Uint8Array.from(atob(b64), function (c) { return c.charCodeAt(0); }); };
+  var open = function (key, buf) { var b = new Uint8Array(buf); return S.decrypt({ name: 'AES-GCM', iv: b.slice(0, 12) }, key, b.slice(12)); };
+  var get = function (f) { return fetch('/vault/' + f).then(function (r) { if (!r.ok) throw new Error(r.status); return r.arrayBuffer(); }); };
+  function show(raw) {
+    return S.importKey('raw', raw, 'AES-GCM', false, ['decrypt']).then(function (key) {
+      return get('manifest.bin').then(function (b) { return open(key, b); }).then(function (m) {
+        var decks = JSON.parse(new TextDecoder().decode(m));
+        var io = new IntersectionObserver(function (es) {
+          es.forEach(function (e) {
+            if (!e.isIntersecting) return; io.unobserve(e.target);
+            var img = e.target;
+            get(img.dataset.f).then(function (b) { return open(key, b); }).then(function (p) {
+              img.src = URL.createObjectURL(new Blob([p], { type: 'image/jpeg' })); img.classList.add('ok');
+            });
+          });
+        }, { rootMargin: '800px 0px' });
+        out.innerHTML = '';
+        decks.forEach(function (d) {
+          var sec = document.createElement('section'); sec.className = 'ldeck';
+          var h = document.createElement('h2'); h.textContent = d.title; sec.appendChild(h);
+          var wrap = document.createElement('div'); wrap.className = 'slides';
+          d.pages.forEach(function (pg) {
+            var img = document.createElement('img'); img.alt = ''; img.dataset.f = pg[0]; img.width = pg[1]; img.height = pg[2];
+            if (pg[2] > pg[1]) img.className = 'tallp';
+            wrap.appendChild(img); io.observe(img);
+          });
+          sec.appendChild(wrap); out.appendChild(sec);
+        });
+        form.hidden = true; out.hidden = false;
+      });
+    });
+  }
+  try { var saved = sessionStorage.getItem('decks-key'); if (saved) show(u8(saved)).catch(function () { sessionStorage.removeItem('decks-key'); }); } catch (e) {}
+  form.addEventListener('submit', function (ev) {
+    ev.preventDefault(); msg.textContent = 'Opening…';
+    var pw = form.querySelector('input').value;
+    fetch('/vault/lock.json').then(function (r) { return r.json(); }).then(function (lock) {
+      return S.importKey('raw', new TextEncoder().encode(pw), 'PBKDF2', false, ['deriveKey']).then(function (base) {
+        return S.deriveKey({ name: 'PBKDF2', salt: u8(lock.salt), iterations: lock.iter, hash: 'SHA-256' }, base, { name: 'AES-GCM', length: 256 }, false, ['decrypt']);
+      }).then(function (k) { return open(k, u8(lock.key)); });
+    }).then(function (raw) {
+      try { sessionStorage.setItem('decks-key', btoa(String.fromCharCode.apply(null, new Uint8Array(raw)))); } catch (e) {}
+      msg.textContent = ''; return show(raw);
+    }).catch(function () { msg.textContent = 'Wrong password. Try again.'; form.querySelector('input').select(); });
+  });
+})();
+</script>`;
+
 function projectPage(p, list, i, section) {
   const prev = list[(i - 1 + list.length) % list.length], next = list[(i + 1) % list.length];
   const roles = p.roles && p.roles.length ? `<ul class="roles">${p.roles.map((r) => `<li>${esc(r)}</li>`).join('')}</ul>` : '<div></div>';
@@ -175,6 +226,13 @@ ${work}${p.media === 'shorts' ? shortsLightbox : ''}`;
     const tiles = projectSections.find((s) => s.heading === 'Writing').tiles;
     body = `<section class="pintro text-head"><h1 class="head">${esc(p.head)}</h1><p class="text">${esc(p.text)}</p>${roles}</section>
 <section class="wgrid">${tiles.map((t) => `<a ${linkAttrs(t.href)}><img src="/images/${t.img}" alt="" loading="lazy" decoding="async"><p>${esc(t.label)}</p></a>`).join('\n')}</section>`;
+  } else if (p.layout === 'locked') { // password-protected decks: see tools/encrypt-decks.mjs
+    body = `<section class="pintro text-head"><h1 class="head">${esc(p.head)}</h1><p class="text">${esc(p.text)}</p><div></div></section>
+<form class="lock" autocomplete="off"><label for="pw">This page is password protected.</label>
+<div class="lock-row"><input id="pw" type="password" placeholder="Password" required autofocus><button type="submit">Enter</button></div>
+<p class="lock-msg" role="status" aria-live="polite"></p></form>
+<section class="locked-decks" hidden></section>
+${lockedScript}`;
   } else { // deck / zine: slides stacked in the centre
     const src = byslug[p.slug];
     body = `<section class="pintro text-head"><h1 class="head">${esc(p.head)}</h1><p class="text">${esc(p.text)}</p>${roles}</section>

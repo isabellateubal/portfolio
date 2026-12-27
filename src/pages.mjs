@@ -37,15 +37,17 @@ export const work = [
     statement: 'Assistant Director (2nd AD) on the Disney+ series, with Pampa Films.', roles: ['Assistant Director'] },
   { slug: 'whatsapp', name: 'WhatsApp Commercial', layout: 'visual', hero: 'whatsapp.jpg', youtube: 'ejyS5ybq0xI',
     statement: 'Assistant Director (2nd AD) for Rebolucion, the award-winning production company of Armando Bó.', roles: ['Assistant Director', 'Post Production'] },
+  { slug: 'la-vie-est-un-film', name: 'La Vie est un Film', layout: 'visual', hero: 'la-vie-est-un-film.jpg', youtube: '5xSRxTunwhE',
+    statement: 'A short film I wrote, directed, shot and edited.', roles: ['Writer', 'Director', 'Cinematographer', 'Editor'] },
+  { slug: 'jane', name: 'Jane', layout: 'visual', hero: 'jane.jpg', youtube: 'Gvf6BEwaax0',
+    statement: 'A short film I wrote, shot and edited.', roles: ['Writer', 'Cinematographer', 'Editor'] },
   { slug: 'drifting-apart', name: 'Drifting Apart', layout: 'deck', media: 'deck', tile: 'deck-drifting-apart-01.jpg',
     head: 'Drifting Apart', text: caption('drifting-apart'),
     roles: ['Producer', 'Financing Strategy', 'Distribution Plan', 'Deck Design'] },
   { slug: 'good-one', name: 'Good One', layout: 'deck', media: 'deck', tile: 'deck-good-one-01.jpg',
     head: 'Good One', text: caption('good-one'), roles: ['Research', 'Production Strategy', 'Deck Design'] },
-  { slug: 'la-vie-est-un-film', name: 'La Vie est un Film', layout: 'visual', hero: 'la-vie-est-un-film.jpg', youtube: '5xSRxTunwhE',
-    statement: 'A short film I wrote, directed, shot and edited.', roles: ['Writer', 'Director', 'Cinematographer', 'Editor'] },
-  { slug: 'jane', name: 'Jane', layout: 'visual', hero: 'jane.jpg', youtube: 'Gvf6BEwaax0',
-    statement: 'A short film I wrote, shot and edited.', roles: ['Writer', 'Cinematographer', 'Editor'] },
+  { slug: 'decks', name: 'Decks', layout: 'locked', tile: 'decks-tile.jpg',
+    head: 'Decks', text: 'Brand partnership proposals, pitch decks and strategy work.' },
 ];
 
 const essay = (slug, name, hero, extra = {}) => ({ slug, name, layout: 'visual', hero, media: 'essay', statement: `${name}.`, roles: ['Photography'], ...extra });

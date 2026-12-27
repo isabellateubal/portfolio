@@ -163,3 +163,17 @@ button { font: inherit; color: inherit; }
   .contact { grid-template-columns: 1fr; grid-template-areas: "ph" "bio"; grid-template-rows: auto; row-gap: 40px; padding-top: 10px; }
   .contact .areas { display: none; }
 }
+
+/* Password-protected Decks page */
+.lock { width: min(420px, 100%); margin: 10px auto 0; padding: 0 var(--pad); }
+.lock label { display: block; font-size: 14px; margin-bottom: 14px; }
+.lock-row { display: flex; gap: 8px; }
+.lock input { flex: 1; min-width: 0; font: inherit; font-size: 15px; padding: 11px 12px; border: 1px solid #000; border-radius: 0; background: #fff; }
+.lock button { font: inherit; font-size: 14px; padding: 0 20px; border: 1px solid #000; background: #000; color: #fff; cursor: pointer; }
+.lock button:hover { background: #fff; color: #000; }
+.lock-msg { min-height: 1.6em; font-size: 13px; margin: 12px 0 0; }
+.ldeck { margin-bottom: 90px; }
+.ldeck h2 { width: min(960px, 100%); margin: 0 auto 18px; padding: 0 var(--pad); font-size: 22px; font-weight: 400; letter-spacing: -0.01em; }
+.ldeck img { height: auto; background: #f2f2f2; opacity: 0; transition: opacity .3s; }
+.ldeck img.ok { opacity: 1; background: none; }
+.ldeck img.tallp { width: min(620px, 100%); align-self: center; }

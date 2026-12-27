@@ -39,3 +39,13 @@ The downloadable CV is generated from the CV content in `src/site.mjs`, so it al
 ```bash
 node make-cv-pdf.mjs && node build.mjs
 ```
+
+## Password-protected Decks page
+
+`/decks` shows decks only after the password is entered. The slides are stored
+encrypted in `public/vault/` (never as plain images, since this repo is public).
+To change the password (needs the current one):
+
+    OLD_PASSWORD=current DECKS_PASSWORD=new node tools/encrypt-decks.mjs --rekey
+
+To replace the decks, see the notes at the top of `tools/encrypt-decks.mjs`.
