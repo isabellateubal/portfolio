@@ -48,4 +48,4 @@ To change the password (needs the current one):
 
     OLD_PASSWORD=current DECKS_PASSWORD=new node tools/encrypt-decks.mjs --rekey
 
-To replace the decks, see the notes at the top of `tools/encrypt-decks.mjs`.
+To add decks (needs the password) or replace them all, see the notes at the top of `tools/encrypt-decks.mjs`.
