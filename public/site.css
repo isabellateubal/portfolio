@@ -172,8 +172,10 @@ button { font: inherit; color: inherit; }
 .lock button { font: inherit; font-size: 14px; padding: 0 20px; border: 1px solid #000; background: #000; color: #fff; cursor: pointer; }
 .lock button:hover { background: #fff; color: #000; }
 .lock-msg { min-height: 1.6em; font-size: 13px; margin: 12px 0 0; }
-.ldeck { margin-bottom: 90px; }
-.ldeck h2 { width: min(960px, 100%); margin: 0 auto 18px; padding: 0 var(--pad); font-size: 22px; font-weight: 400; letter-spacing: -0.01em; }
+.locked-decks .grid { padding-top: 0; }
 .ldeck img { height: auto; background: #f2f2f2; opacity: 0; transition: opacity .3s; }
 .ldeck img.ok { opacity: 1; background: none; }
 .ldeck img.tallp { width: min(620px, 100%); align-self: center; }
+.pn[hidden], .pintro [hidden], .lock[hidden], .locked-decks[hidden] { display: none; }
+.locked-decks .tile { aspect-ratio: 16 / 9; }
+@media (max-width: 700px) { .locked-decks .tile img { aspect-ratio: 16 / 9; } }

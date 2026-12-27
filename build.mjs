@@ -162,35 +162,46 @@ const shortsLightbox = `
 const lockedScript = `<script>
 (function () {
   var S = crypto.subtle, form = document.querySelector('.lock'), msg = form.querySelector('.lock-msg'), out = document.querySelector('.locked-decks');
+  var head = document.querySelector('.pintro .head'), intro = document.querySelector('.pintro .text');
   var u8 = function (b64) { return Uint8Array.from(atob(b64), function (c) { return c.charCodeAt(0); }); };
   var open = function (key, buf) { var b = new Uint8Array(buf); return S.decrypt({ name: 'AES-GCM', iv: b.slice(0, 12) }, key, b.slice(12)); };
   var get = function (f) { return fetch('/vault/' + f).then(function (r) { if (!r.ok) throw new Error(r.status); return r.arrayBuffer(); }); };
+  var esc = function (t) { var d = document.createElement('div'); d.textContent = t; return d.innerHTML; };
+  var slug = function (t) { return t.toLowerCase().normalize('NFD').replace(/[\\u0300-\\u036f]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, ''); };
+  var key, decks, cache = {}, io;
+  function load(img) {
+    var f = img.dataset.f;
+    (cache[f] || (cache[f] = get(f).then(function (b) { return open(key, b); }).then(function (p) { return URL.createObjectURL(new Blob([p], { type: 'image/jpeg' })); })))
+      .then(function (u) { img.src = u; img.classList.add('ok'); });
+  }
+  function render() {
+    var pn = document.querySelector('main > nav.pn, body > nav.pn, nav.pn:not(.dpn)');
+    if (io) io.disconnect();
+    io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { io.unobserve(e.target); load(e.target); } }); }, { rootMargin: '800px 0px' });
+    var i = decks.findIndex(function (d) { return d.slug === location.hash.slice(1); });
+    if (i < 0) {
+      head.textContent = 'Decks'; intro.hidden = false; if (pn) pn.hidden = false; document.title = 'Decks — Isabella Teubal';
+      out.innerHTML = '<section class="grid">' + decks.map(function (d) {
+        return '<a class="tile" href="#' + d.slug + '"><img alt="" data-f="' + d.pages[0][0] + '"' + (d.pages[0][2] > d.pages[0][1] ? ' style="object-position:top"' : '') + '><span>' + esc(d.title) + '</span></a>';
+      }).join('') + '</section>';
+    } else {
+      var d = decks[i], prev = decks[(i - 1 + decks.length) % decks.length], next = decks[(i + 1) % decks.length];
+      head.textContent = d.title; intro.hidden = true; if (pn) pn.hidden = true; document.title = d.title + ' — Isabella Teubal';
+      out.innerHTML = '<section class="slides ldeck">' + d.pages.map(function (pg) {
+        return '<img alt="" data-f="' + pg[0] + '" width="' + pg[1] + '" height="' + pg[2] + '"' + (pg[2] > pg[1] ? ' class="tallp"' : '') + '>';
+      }).join('') + '</section><nav class="pn dpn"><a href="#' + prev.slug + '">‹&nbsp;&nbsp;' + esc(prev.title) + '</a><a href="#">All decks</a><a href="#' + next.slug + '">' + esc(next.title) + '&nbsp;&nbsp;›</a></nav>';
+    }
+    out.querySelectorAll('img[data-f]').forEach(function (img) { io.observe(img); });
+    window.scrollTo(0, 0);
+  }
   function show(raw) {
-    return S.importKey('raw', raw, 'AES-GCM', false, ['decrypt']).then(function (key) {
+    return S.importKey('raw', raw, 'AES-GCM', false, ['decrypt']).then(function (k) {
+      key = k;
       return get('manifest.bin').then(function (b) { return open(key, b); }).then(function (m) {
-        var decks = JSON.parse(new TextDecoder().decode(m));
-        var io = new IntersectionObserver(function (es) {
-          es.forEach(function (e) {
-            if (!e.isIntersecting) return; io.unobserve(e.target);
-            var img = e.target;
-            get(img.dataset.f).then(function (b) { return open(key, b); }).then(function (p) {
-              img.src = URL.createObjectURL(new Blob([p], { type: 'image/jpeg' })); img.classList.add('ok');
-            });
-          });
-        }, { rootMargin: '800px 0px' });
-        out.innerHTML = '';
-        decks.forEach(function (d) {
-          var sec = document.createElement('section'); sec.className = 'ldeck';
-          var h = document.createElement('h2'); h.textContent = d.title; sec.appendChild(h);
-          var wrap = document.createElement('div'); wrap.className = 'slides';
-          d.pages.forEach(function (pg) {
-            var img = document.createElement('img'); img.alt = ''; img.dataset.f = pg[0]; img.width = pg[1]; img.height = pg[2];
-            if (pg[2] > pg[1]) img.className = 'tallp';
-            wrap.appendChild(img); io.observe(img);
-          });
-          sec.appendChild(wrap); out.appendChild(sec);
-        });
+        decks = JSON.parse(new TextDecoder().decode(m));
+        decks.forEach(function (d) { d.slug = slug(d.title); });
         form.hidden = true; out.hidden = false;
+        window.addEventListener('hashchange', render); render();
       });
     });
   }
