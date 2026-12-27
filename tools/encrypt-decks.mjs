@@ -6,6 +6,8 @@
 //     (slides are read in file-name order; keep the source folders outside the repo)
 //   Add decks:        DECKS_PASSWORD=... node tools/encrypt-decks.mjs --add more.json
 //     (same format as decks.json; an optional "at": n inserts that deck at position n, counting from 0)
+//   Reorder decks:    DECKS_PASSWORD=... node tools/encrypt-decks.mjs --order 1,2,0,...
+//     (current positions, counting from 0, in the new order; positions left out keep their order at the end)
 //   Change password:  OLD_PASSWORD=... DECKS_PASSWORD=... node tools/encrypt-decks.mjs --rekey
 //
 // Scheme: one random AES-256-GCM key encrypts every slide and the manifest;
@@ -67,6 +69,14 @@ async function encryptDeck(key, d, n) {
 if (process.argv[2] === '--rekey') {
   await writeLock(pw, await unlock(process.env.OLD_PASSWORD || ''));
   console.log('Password changed.');
+} else if (process.argv[2] === '--order') {
+  const key = await wc.subtle.importKey('raw', await unlock(pw), 'AES-GCM', false, ['encrypt', 'decrypt']);
+  const mb = new Uint8Array(readFileSync(join(OUT, 'manifest.bin')));
+  const manifest = JSON.parse(new TextDecoder().decode(await wc.subtle.decrypt({ name: 'AES-GCM', iv: mb.slice(0, 12) }, key, mb.slice(12))));
+  const order = process.argv[3].split(',').map(Number);
+  const next = [...order.map((i) => manifest[i]), ...manifest.filter((_, i) => !order.includes(i))];
+  writeFileSync(join(OUT, 'manifest.bin'), await seal(key, new TextEncoder().encode(JSON.stringify(next))));
+  console.log(next.map((d) => d.title).join(' | '));
 } else if (process.argv[2] === '--add') {
   const raw = await unlock(pw);
   const key = await wc.subtle.importKey('raw', raw, 'AES-GCM', false, ['encrypt', 'decrypt']);
